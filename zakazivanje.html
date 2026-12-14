@@ -2,6 +2,8 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
+<title>Zakazivanje — La Perla</title>
+<link rel="icon" href="/la-perla-cvet.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zakazivanje</title>
 <script src="/support.js"></script>
@@ -52,13 +54,13 @@ a:hover{color:#6B6265}
     </div>
   </header>
 
-  <section style="padding:clamp(32px,5vw,56px) 24px clamp(40px,5vw,64px);flex:1">
+  <section style="padding:clamp(24px,3vw,40px) 24px clamp(32px,4vw,48px);flex:1">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
 
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">
         <div style="display:flex;flex-direction:column;gap:16px">
-          <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:1">Zakaži termin</h1>
-          <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4245;max-width:46ch">Izaberi uslugu, dan i sat. Ako želiš više usluga isti dan, dodaj ih jednu po jednu.</p>
+          <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,56px);line-height:1">Zakaži termin</h1>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:46ch">Izaberi uslugu, dan i sat. Ako želiš više usluga isti dan, dodaj ih jednu po jednu.</p>
         </div>
         <ol style="list-style:none;margin:0;padding:0;display:flex;gap:20px;font-size:14px;color:#6B6265">
           <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
@@ -72,10 +74,10 @@ a:hover{color:#6B6265}
 
           <div style="display:flex;flex-direction:column;gap:28px">
             <div style="display:flex;flex-direction:column;gap:14px">
-              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">1. Šta radimo?</h2>
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">1. Šta radimo?</h2>
               <div style="display:flex;flex-direction:column;gap:10px">
                 <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3">
-                  <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font:inherit;text-align:left;cursor:pointer;color:#231F20;padding:18px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;{{ c.style }}"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Marcellus',serif;font-size:24px;line-height:1.2">{{ c.title }}</span><span style="font-size:14px;color:#6B6265">{{ c.sub }}</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+                  <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font:inherit;text-align:left;cursor:pointer;color:#231F20;padding:18px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;{{ c.style }}"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Marcellus',serif;font-size:21px;line-height:1.2">{{ c.title }}</span><span style="font-size:14px;color:#6B6265">{{ c.sub }}</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></button>
                 </sc-for>
               </div>
             </div>
@@ -106,7 +108,7 @@ a:hover{color:#6B6265}
                   <span style="font-size:17px;font-weight:500">{{ current.service }}</span>
                   <span style="font-size:15px;color:#4A4245">{{ current.when }}</span>
                 </div>
-                <p style="margin:0;font-family:'Marcellus',serif;font-size:24px;line-height:1.25">Da li želiš još nešto?</p>
+                <p style="margin:0;font-family:'Marcellus',serif;font-size:21px;line-height:1.25">Da li želiš još nešto?</p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px">
                   <button type="button" onClick="{{ addMore }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#231F20;padding:12px 20px;border-radius:8px;background:#FCFAF9;border:1px solid #D9A3B2">Da, dodaj još jednu uslugu</button>
                   <button type="button" onClick="{{ goDetails }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#FCFAF9;padding:12px 20px;border-radius:8px;background:#231F20;border:1px solid #231F20">Ne, idem dalje</button>
@@ -132,7 +134,7 @@ a:hover{color:#6B6265}
 
           <div style="display:flex;flex-direction:column;gap:24px;{{ rightDim }}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
-              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">2. Dan i sat</h2>
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">2. Dan i sat</h2>
               <div style="display:flex;align-items:center;gap:6px">
                 <button type="button" onClick="{{ prevMonth }}" disabled="{{ prevDisabled }}" aria-label="Prethodni mesec" style="width:36px;height:36px;border-radius:8px;border:1px solid #D8C3C9;background:#FCFAF9;cursor:pointer;display:flex;align-items:center;justify-content:center;{{ prevStyle }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="#C98497" stroke-width="1.6"></path></svg></button>
                 <span style="min-width:132px;text-align:center;font-size:16px;font-weight:500">{{ monthLabel }}</span>
@@ -177,7 +179,7 @@ a:hover{color:#6B6265}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px clamp(32px,5vw,64px);align-items:start;border-top:1px solid #D8C3C9;padding-top:32px">
           <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px">
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px">
-              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">3. Tvoji podaci</h2>
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">3. Tvoji podaci</h2>
               <p style="margin:0;font-size:14px;color:#6B6265">Polja označena zvezdicom<span style="color:#C47790"> *</span> su obavezna.</p>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
@@ -225,7 +227,7 @@ a:hover{color:#6B6265}
     <div role="dialog" aria-modal="true" aria-labelledby="hvala" style="position:fixed;inset:0;z-index:50;background:rgba(35,31,32,0.45);display:flex;align-items:center;justify-content:center;padding:24px">
       <div style="width:100%;max-width:520px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:clamp(28px,5vw,44px);display:flex;flex-direction:column;gap:20px">
         <img src="/la-perla-cvet.png" alt="" style="height:36px;width:auto;align-self:flex-start">
-        <h2 id="hvala" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.15">Hvala na poverenju.</h2>
+        <h2 id="hvala" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15">Hvala na poverenju.</h2>
         <sc-if value="{{ hasMejl }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Uskoro će ti stići mejl sa potvrdom termina na {{ f.mejl }}.</p></sc-if>
         <sc-if value="{{ noMejl }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Uskoro će ti stići poruka sa potvrdom termina na {{ f.telefon }}.</p></sc-if>
         <div style="display:flex;flex-direction:column;border-top:1px solid #D8C3C9">

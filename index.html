@@ -61,26 +61,26 @@ a:hover{color:#6B6265}
     </div>
   </header>
 
-  <section style="padding:clamp(40px,6vw,72px) 24px clamp(40px,5vw,64px)">
+  <section style="padding:clamp(28px,3.5vw,44px) 24px clamp(32px,4vw,48px)">
     <div class="hero-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
       <div class="hero-copy" style="display:flex;flex-direction:column;gap:28px">
         <span style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#6B6265">Kosa · Telo · Lice · Nokti</span>
-        <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1.08;letter-spacing:-0.01em;display:flex;flex-direction:column"><span>Vaša destinacija</span><span>za negu, lepotu</span><span>i opuštanje</span></h1>
+        <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(34px,3.8vw,48px);line-height:1.08;letter-spacing:-0.01em;display:flex;flex-direction:column"><span>Vaša destinacija</span><span>za negu, lepotu</span><span>i opuštanje</span></h1>
         <p class="lead" style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4245; max-width: none; text-wrap: pretty">U La perli radimo kosu, nokte, negu lica, šminku i masaže u istom prostoru. Možeš da dođeš na farbanje i da za isti dolazak uradiš&nbsp;i&nbsp;nokte.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
           <a href="#usluge" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #F6CAD5">Pogledaj usluge</a>
         </div>
       </div>
-      <div style="width:100%;min-height:360px;align-self:stretch;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/hero.jpg') 55% 66%/cover no-repeat;display:flex;align-items:flex-end;padding:20px">
+      <div style="width:100%;height:340px;align-self:center;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/hero.jpg') 55% 66%/cover no-repeat;display:flex;align-items:flex-end;padding:20px">
         
       </div>
     </div>
   </section>
 
-  <section id="usluge" style="padding:clamp(32px,5vw,64px) 24px 0;border-top:1px solid #D8C3C9">
+  <section id="usluge" style="padding:clamp(28px,4vw,48px) 24px 0;border-top:1px solid #D8C3C9">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
       <div style="display:flex;flex-direction:column;gap:16px">
-        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;max-width:14ch">Šta radimo</h2>
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;max-width:14ch">Šta radimo</h2>
         <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Četiri oblasti, sve na jednom mestu. Tačne cene i trajanje svakog tretmana su na stranici svake oblasti.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:40px">
@@ -88,7 +88,7 @@ a:hover{color:#6B6265}
         <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
           <div class="svc" style="display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:20px;align-content:start">
             <div style="display:flex;flex-direction:column;gap:6px;padding-bottom:18px;border-bottom:1px solid #EADBE0">
-              <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(22px,2.1vw,27px);line-height:1.2;white-space:nowrap">{{ s.title }}</h3>
+              <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(20px,1.9vw,24px);line-height:1.2;white-space:nowrap">{{ s.title }}</h3>
               <span style="font-size:14px;line-height:1.4;color:#6B6265">{{ s.sub }}</span>
             </div>
             <p style="margin:0;font-size:15.5px;line-height:1.65;color:#4A4245;text-align:left;hyphens:none;text-wrap:pretty;padding-bottom:20px;border-bottom:1px solid #EADBE0">{{ s.text }}</p>
@@ -103,14 +103,14 @@ a:hover{color:#6B6265}
   
 
 
-  <section style="padding:clamp(40px,5vw,64px) 24px;border-top:1px solid #D8C3C9">
+  <section style="padding:clamp(32px,4vw,48px) 24px;border-top:1px solid #D8C3C9">
     <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px">
       <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3">
         <div style="display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;align-content:start">
           <sc-if value="{{ f.iShield }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 23 6.5V13c0 5.5-4 9.5-9 12-5-2.5-9-6.5-9-12V6.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="m10 14 3 3 5.5-6" stroke="#C98497" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
           <sc-if value="{{ f.iHeart }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23C8 18.5 4.5 15 4.5 10.5c0-3 2.3-5 5-5 2 0 3.5 1.2 4.5 2.8 1-1.6 2.5-2.8 4.5-2.8 2.7 0 5 2 5 5 0 4.5-3.5 8-9.5 12.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-if>
           <sc-if value="{{ f.iCup }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 11h13v5c0 3.9-2.9 7-6.5 7S6 19.9 6 16Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="M19 13h1.5a3 3 0 0 1 0 6H19M10 4.5c-1 1.5 1 2.5 0 4M14.5 4.5c-1 1.5 1 2.5 0 4" stroke="#C98497" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-if>
-          <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:26px;line-height:1.2">{{ f.title }}</h3>
+          <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:22px;line-height:1.2">{{ f.title }}</h3>
           <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;max-width:none;text-align:justify;text-align-last:left;hyphens:none;word-spacing:{{ f.ws }};letter-spacing:{{ f.ls }}">{{ f.text }}</p>
         </div>
       </sc-for>
@@ -118,10 +118,10 @@ a:hover{color:#6B6265}
   </section>
 
 
-  <section id="kontakt" style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+  <section id="kontakt" style="padding:clamp(32px,4vw,48px) 24px;background:#FBEAEE">
     <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,80px);align-items:start">
       <div style="display:flex;flex-direction:column;gap:24px">
-        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;display:flex;flex-direction:column"><span>Izabrala si?</span><span>Pogledaj cene i</span><span>slobodne termine.</span></h2>
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;display:flex;flex-direction:column"><span>Izabrala si?</span><span>Pogledaj cene i</span><span>slobodne termine.</span></h2>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <a href="#usluge" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Usluge i cene</a>
           <a href="o-nama.html" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #231F20">O nama</a>

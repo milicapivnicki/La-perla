@@ -53,23 +53,23 @@ a:hover{color:#6B6265}
     </div>
   </header>
 
-  <section style="padding:clamp(32px,5vw,56px) 24px clamp(40px,5vw,64px)">
+  <section style="padding:clamp(24px,3vw,40px) 24px clamp(32px,4vw,48px)">
     <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
       <div style="display:flex;flex-direction:column;gap:28px">
-        <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:-0.01em">O nama</h1>
-        <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4245;max-width:46ch;text-wrap:pretty">La Perla je studio lepote u centru Subotice, u Ulici Nikole Kujundžića 6. Kosu, nokte, negu lica, šminku i masaže radimo u istom prostoru, pa za jedan dolazak možeš da uradiš više stvari.</p>
+        <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-0.01em">O nama</h1>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:46ch;text-wrap:pretty">La Perla je studio lepote u centru Subotice, u Ulici Nikole Kujundžića 6. Kosu, nokte, negu lica, šminku i masaže radimo u istom prostoru, pa za jedan dolazak možeš da uradiš više stvari.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <a href="zakazivanje.html" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #F6CAD5">Zakaži termin</a>
           <a href="#kontakt" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #D8C3C9">Kako da nas nađeš</a>
         </div>
       </div>
-      <div style="width:100%;min-height:360px;align-self:stretch;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/salon-prostor.jpg') center/cover no-repeat"></div>
+      <div style="width:100%;height:340px;align-self:center;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/salon-prostor.jpg') center/cover no-repeat"></div>
     </div>
   </section>
 
-  <section style="padding:clamp(40px,5vw,64px) 24px;border-top:1px solid #D8C3C9">
+  <section style="padding:clamp(32px,4vw,48px) 24px;border-top:1px solid #D8C3C9">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Ukratko o nama</h2>
+      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Ukratko o nama</h2>
       <div style="width:100%;min-width:0;display:flex;flex-direction:column;gap:18px;font-size:17px;line-height:1.65;color:#4A4245">
         <p style="margin:0">Salon smo otvorili 2014. godine. [Jedna ili dve rečenice o tome ko je osnovao salon i zašto.]</p>
         <p style="margin:0">Danas u La Perli radi [broj] žena, svaka za svoju oblast: kosa, nokti, nega lica i masaže. Za tretmane lica koristimo profesionalnu Mesmerie kozmetiku.</p>
@@ -78,13 +78,13 @@ a:hover{color:#6B6265}
     </div>
   </section>
 
-  <section style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+  <section style="padding:clamp(32px,4vw,48px) 24px;background:#FBEAEE">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
-      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Šta radimo</h2>
+      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Šta radimo</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 32px;border-top:1px solid #D9A3B2">
         <sc-for list="{{ areas }}" as="a" hint-placeholder-count="4">
           <a href="{{ a.href }}" style="padding:22px 0;border-bottom:1px solid #D9A3B2;display:flex;flex-direction:column;gap:6px">
-            <span style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'Marcellus',serif;font-size:26px;line-height:1.2">{{ a.title }}<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></span>
+            <span style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'Marcellus',serif;font-size:22px;line-height:1.2">{{ a.title }}<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></span>
             <span style="font-size:15px;line-height:1.5;color:#4A4245">{{ a.text }}</span>
           </a>
         </sc-for>
@@ -92,13 +92,13 @@ a:hover{color:#6B6265}
     </div>
   </section>
 
-  <section style="padding:clamp(40px,5vw,64px) 24px">
+  <section style="padding:clamp(32px,4vw,48px) 24px">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Iz salona</h2>
+      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Iz salona</h2>
       <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
           <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
-            <img src="{{ w.img }}" alt="{{ w.cap }}" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#EBE5E5;border:1px solid #D8C3C9">
+            <img src="{{ w.img }}" alt="{{ w.cap }}" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#EBE5E5;border:1px solid #D8C3C9">
             <figcaption style="display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4"><span>{{ w.cap }}</span><span style="color:#6B6265">{{ w.cat }}</span></figcaption>
           </figure>
         </sc-for>
@@ -106,10 +106,10 @@ a:hover{color:#6B6265}
     </div>
   </section>
 
-  <section id="kontakt" style="padding:clamp(40px,5vw,64px) 24px;border-top:1px solid #D8C3C9">
+  <section id="kontakt" style="padding:clamp(32px,4vw,48px) 24px;border-top:1px solid #D8C3C9">
     <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,80px);align-items:start">
       <div style="display:flex;flex-direction:column;gap:24px">
-        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Gde se nalazimo</h2>
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Gde se nalazimo</h2>
         <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:18px 32px;font-size:16px;line-height:1.5;border-top:1px solid #D8C3C9;padding-top:24px">
           <dt style="color:#6B6265">Adresa</dt><dd style="margin:0">Nikole Kujundžića 6, 24000 Subotica</dd>
           <dt style="color:#6B6265">Pon - sub</dt><dd style="margin:0">08 - 20h</dd>
@@ -123,9 +123,9 @@ a:hover{color:#6B6265}
     </div>
   </section>
 
-  <section style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+  <section style="padding:clamp(32px,4vw,48px) 24px;background:#FBEAEE">
     <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
-      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;display:flex;flex-direction:column"><span>Vidimo se u salonu?</span><span>Izaberi dan i sat.</span></h2>
+      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;display:flex;flex-direction:column"><span>Vidimo se u salonu?</span><span>Izaberi dan i sat.</span></h2>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
         <a href="zakazivanje.html" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Zakaži termin</a>
         <a href="/#usluge" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #231F20">Pogledaj usluge</a>
