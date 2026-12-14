@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Manikir i pedikir — La Perla</title>
+<link rel="icon" href="/assets/la-perla-cvet.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Cinzel+Decorative:wght@400&amp;family=Jost:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html,body{margin:0;padding:0;background:#FCFAF9;color:#231F20;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#231F20;text-decoration:none}
+a:hover{color:#6B6265}
+@media (min-width:861px){.hero-grid{grid-template-columns:auto minmax(0,1fr) !important;column-gap:40px !important}.hero-copy{width:fit-content;max-width:100%}.hero-copy .fill{max-width:none !important;width:0;min-width:100%}.hero-title{white-space:nowrap}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FCFAF9;overflow-x:clip">
+
+  <header style="position:sticky;top:0;z-index:10;padding:0 24px;background:#FCFAF9;border-bottom:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="/" style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/la-perla-cvet.png" alt="" style="height:30px;width:auto;display:block">
+        <span style="font-family:'Cinzel Decorative',serif;font-size:24px;letter-spacing:0.02em;line-height:1">La Perla</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:36px">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:28px;font-size:15px">
+          <div style="position:relative">
+            <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font:inherit;font-weight:500;color:#231F20;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px">Usluge i cene<svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="transform:{{ chevron }};transition:transform .2s"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:calc(100% + 22px);left:-20px;min-width:200px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:8px;display:flex;flex-direction:column">
+                <a href="kosa.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Kosa</a>
+                <a href="telo.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Telo</a>
+                <a href="lice-i-sminka.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Lice i šminka</a>
+                <a href="manikir-i-pedikir.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FBEAEE;font-weight:500;white-space:nowrap">Manikir i pedikir<span style="width:6px;height:6px;border-radius:50%;background:#D68CA1"></span></a>
+                <a href="/#usluge" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:8px;border-top:1px solid #EADBE0;font-weight:500" style-hover="background:#FBEAEE">Vidi sve<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+              </div>
+            </sc-if>
+          </div>
+          <a href="o-nama.html">O nama</a>
+        </nav>
+      </sc-if>
+      <a href="zakazivanje.html" style="font-size:15px;font-weight:500;padding:10px 18px;background:#F6CAD5;border:1px solid #F6CAD5;border-radius:8px">Zakazivanje</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:clamp(24px,3vw,40px) 24px clamp(40px,5vw,64px)">
+    <div class="hero-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
+      <div class="hero-copy" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#6B6265">
+          <a href="/#usluge" style="color:#6B6265;white-space:nowrap">Usluge i cene</a>
+          <span>/</span>
+          <span style="color:#231F20">Manikir i pedikir</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
+          <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,5.4vw,60px);line-height:1;letter-spacing:-0.01em">Manikir i pedikir</h1>
+          <a href="zakazivanje.html?usluga=nokti" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+        </div>
+        <p class="fill" style="margin:0;font-size:17px;line-height:1.55;color:#4A4245;max-width:440px;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em">Radimo nokte na rukama i na nogama, od klasičnog manikira do nadogradnje, i pedikir sa negom stopala. Svaki termin počinje time što pogledamo kakvi su ti nokti sada.</p>
+        <div class="fill" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;max-width:440px;border-top:1px solid #D8C3C9">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+            <a href="#{{ g.id }}" style="font-size:15px;padding:10px 4px;border-bottom:1px solid #EADBE0;display:flex;justify-content:space-between;align-items:center;gap:16px" style-hover="background:#FBEAEE"><span style="white-space:nowrap">{{ g.title }}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+          </sc-for>
+        </div>
+      </div>
+      <div style="width:100%;height:clamp(300px,calc(100vh - 200px),540px);align-self:center;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/assets/foto/manikir-uvod.jpg') center 30%/cover no-repeat"></div>
+    </div>
+  </section>
+
+  <section id="cenovnik" style="padding:clamp(24px,3vw,36px) 24px clamp(40px,5vw,64px);border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:calc(clamp(24px,3vw,36px) - 56px)">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Cenovnik</h2>
+      </div>
+
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div id="{{ g.id }}" style="display:flex;flex-wrap:wrap;gap:20px clamp(32px,5vw,64px);border-top:1px solid #D8C3C9;padding-top:28px">
+          <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:10px">
+            <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">{{ g.title }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4245">{{ g.note }}</p>
+          </div>
+          <div style="flex:1 1 100%;min-width:0;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding-bottom:10px;border-bottom:1px solid #EADBE0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6265">
+              <span>Usluga</span>
+              <span style="text-align:right">Cena</span>
+            </div>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding:16px 0;border-bottom:1px solid #EADBE0;align-items:baseline">
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-size:16px;font-weight:500">{{ it.name }}</span>
+                  <span style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} · {{ it.min }} min</span>
+                </div>
+                <span style="text-align:right;font-size:15px;white-space:nowrap">{{ it.p }} din</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Nokti ti pucaju posle gela?</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Najčešće nije kriv gel, nego to kako se skida. Ovako radimo da tvoj nokat ostane iste debljine.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 40px;border-top:1px solid #D9A3B2">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+          <div style="padding-top:24px;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Marcellus',serif;font-size:40px;line-height:1;color:#D68CA1">{{ st.n }}</span>
+            <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">{{ st.title }}</h3>
+            <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.1em;letter-spacing:-0.004em">{{ st.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,5vw,64px) 24px">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1">Nokti iz salona</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
+        <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+            <sc-if value="{{ w.img }}" hint-placeholder-val="{{ true }}">
+              <img src="{{ w.img }}" alt="{{ w.cap }}" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#EBE5E5;border:1px solid #D8C3C9">
+            </sc-if>
+            <sc-if value="{{ w.ph }}" hint-placeholder-val="{{ false }}">
+              <div style="width:100%;aspect-ratio:4/5;border-radius:8px;background:#EBE5E5;border:1px solid #D8C3C9;display:flex;align-items:flex-end;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#6B6265">{{ w.ph }}</div>
+            </sc-if>
+            <figcaption style="display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4"><span>{{ w.cap }}</span><span style="color:#6B6265">{{ w.cat }}</span></figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,5vw,64px) 24px;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+      <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1.15">Pre nego što dođeš</h2>
+      <div style="width:100%;min-width:0;display:flex;flex-direction:column;border-top:1px solid #D8C3C9">
+        <sc-for list="{{ notes }}" as="n" hint-placeholder-count="4">
+          <div style="padding:20px 0;border-bottom:1px solid #EADBE0;display:flex;gap:16px;align-items:baseline">
+            <span style="width:6px;height:6px;border-radius:50%;background:#E3A9B8;flex:none;transform:translateY(-3px)"></span>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:16px;font-weight:500">{{ n.title }}</span>
+              <span style="font-size:15px;line-height:1.55;color:#4A4245">{{ n.text }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px clamp(40px,6vw,80px);align-items:end">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;display:flex;flex-direction:column"><span>Našla si svoju uslugu?</span><span>Pogledaj slobodne termine.</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="zakazivanje.html?usluga=nokti" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Slobodni termini</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #D9A3B2">
+        <span style="padding:16px 0 8px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">Ostale usluge</span>
+        <a href="kosa.html" style="padding:18px 0;border-bottom:1px solid #D9A3B2;display:flex;justify-content:space-between;align-items:center;font-family:'Marcellus',serif;font-size:28px">Kosa<svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+        <a href="telo.html" style="padding:18px 0;border-bottom:1px solid #D9A3B2;display:flex;justify-content:space-between;align-items:center;font-family:'Marcellus',serif;font-size:28px">Telo<svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+        <a href="lice-i-sminka.html" style="padding:18px 0;border-bottom:1px solid #D9A3B2;display:flex;justify-content:space-between;align-items:center;font-family:'Marcellus',serif;font-size:28px">Lice i šminka<svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:40px 24px;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#6B6265">
+      <span style="font-family:'Marcellus',serif;font-size:18px;color:#231F20">La perla · Salon lepote</span>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <a href="o-nama.html" style="color:#6B6265">O nama i kontakt</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, w: typeof window === 'undefined' ? 1200 : window.innerWidth };
+  componentDidMount() {
+    this.onResize = () => this.setState({ wide: window.innerWidth > 768, w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onDoc = (e) => { if (this.state.menuOpen && !e.target.closest('nav')) this.setState({ menuOpen: false }); };
+    document.addEventListener('click', this.onDoc);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onDoc); }
+  renderVals() {
+    const I = (name, desc, min, p) => ({ name, desc, min, p });
+    return {
+      wide: this.state.wide,
+      menuOpen: !!this.state.menuOpen,
+      chevron: this.state.menuOpen ? 'rotate(180deg)' : 'none',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      workCols: this.state.w >= 560 ? 3 : 2,
+      groups: [
+        { id: 'manikir', title: 'Manikir', note: 'Sređivanje zanoktica, oblikovanje i nega. Za one koje vole svoje nokte bez boje ili sa običnim lakom.', items: [
+          I('Klasičan manikir', 'Zanoktice, oblik i krema za ruke', 40, '1.200'),
+          I('Manikir sa običnim lakom', 'Isto, plus lak po izboru', 50, '1.500'),
+          I('Parafinsko pakovanje za ruke', 'Za suve ruke, posle manikira', 20, '700')
+        ]},
+        { id: 'gel-lak', title: 'Gel lak', note: 'Na rukama traje dve do tri nedelje. Nokat ostaje tvoj, samo dobija boju koja se ne ljušti.', items: [
+          I('Gel lak', 'Manikir i jedna boja', 60, '2.200'),
+          I('Gel lak u francuskom stilu', 'Bela ili roze linija na vrhu', 75, '2.600'),
+          I('Skidanje gel laka', 'Kad gel radiš negde drugde ili prelaziš na prirodne', 20, '500')
+        ]},
+        { id: 'ojacavanje', title: 'Ojačavanje i nadogradnja', note: 'Ojačavanje je za tanke nokte koji se lome. Nadogradnja je kad želiš duže nokte nego što ti rastu.', items: [
+          I('Ojačavanje gelom', 'Tanak sloj preko prirodnog nokta, uz boju', 75, '2.600'),
+          I('Ojačavanje akrigelom', 'Čvršće, za nokte koji pucaju na vrhu', 80, '2.800'),
+          I('Nadogradnja gelom', 'Na šablonu, oblik i dužina po izboru', 120, '3.800'),
+          I('Korekcija nadogradnje', 'Na tri do četiri nedelje', 90, '3.000')
+        ]},
+        { id: 'nail-art', title: 'Nail art', note: 'Donesi sliku. Ako je crtež složen, javi nam pri zakazivanju da ostavimo više vremena.', items: [
+          I('Nail art, jedan nokat', 'Crtež, biseri ili folija', 5, '150'),
+          I('Nail art, svih deset', 'Jednostavan motiv na svim noktima', 30, '800')
+        ]},
+        { id: 'pedikir', title: 'Pedikir', note: 'Sređivanje zanoktica, skraćivanje i oblikovanje noktiju na nogama. Na nogama gel lak traje i do pet nedelja.', items: [
+          I('Estetski pedikir', 'Kupka, zanoktice, oblik i krema', 50, '1.800'),
+          I('Pedikir sa običnim lakom', 'Isto, plus lak po izboru', 60, '2.100'),
+          I('Gel lak na nogama', 'Pedikir i jedna boja', 70, '2.600'),
+          I('Spa pedikir', 'Kupka, piling, maska i masaža stopala', 75, '3.000')
+        ]},
+        { id: 'nega-stopala', title: 'Nega stopala', note: 'Za urasle nokte, žuljeve, zadebljalu kožu i ispucale pete. Radimo suvo, bez kupke, da vidimo tačno gde je problem.', items: [
+          I('Medicinski pedikir', 'Pregled i sređivanje celog stopala', 60, '2.500'),
+          I('Regade, sređivanje peta', 'Uklanjanje zadebljale kože i ispucalih peta', 45, '2.000'),
+          I('Tretman uraslog nokta', 'Uz medicinski pedikir ili posebno', 30, '1.500'),
+          I('Uklanjanje žuljeva i zadebljanja', 'Po stopalu', 30, '1.200'),
+          I('Parafinsko pakovanje za stopala', 'Za suve i ispucale pete', 20, '800')
+        ]}
+      ],
+      steps: [
+        { n: '1', title: 'Skidamo turpijom, ne kidamo', text: 'Stari gel skidamo turpijom sloj po sloj, do baze. Nikad ga ne čupamo i ne strugamo sa nokta.' },
+        { n: '2', title: 'Ne turpijamo tvoj nokat', text: 'Površinu samo lagano matiramo. Ako ti posle gela nokat postane mekan, znači da je skinuto previše.' },
+        { n: '3', title: 'Ulje za kod kuće', text: 'Kažemo ti koje ulje da staviš na zanoktice i koliko često. Između dva termina to radi više od bilo kog tretmana.' }
+      ],
+      works: [
+        { img: 'assets/foto/manikir.jpg', ph: '', cap: 'Francuski u roze tonu', cat: 'Gel lak' },
+        { img: 'assets/foto/manikir-plava-2.jpg', ph: '', cap: 'Kobalt plava sa srebrnim linijama i hromom', cat: 'Nail art' },
+        { img: 'assets/foto/manikir-crvena.jpg', ph: '', cap: 'Tamnocrvena sa zlatnom linijom', cat: 'Gel lak' },
+        { img: 'assets/foto/pedikir.jpg', ph: '', cap: 'Crveni gel lak', cat: 'Pedikir' },
+        { img: 'assets/foto/pedikir-roze.jpg', ph: '', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' },
+        { img: 'assets/foto/pedikir-spa.jpg', ph: '', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }
+      ],
+      notes: [
+        { title: 'Ne seci zanoktice pre termina', text: 'Pusti nokte i zanoktice kakvi jesu. Lakše ih sredimo i oblikujemo kad ih pre toga niko nije dirao.' },
+        { title: 'Javi nam ako te nešto boli', text: 'Za urastao nokat, žulj ili ispucale pete reci pri zakazivanju. Za negu stopala ostavljamo više vremena.' },
+        { title: 'Ponesi otvorenu obuću', text: 'Ako radiš lak na nogama, papuče ili sandale čuvaju lak dok se ne osuši do kraja.' },
+        { title: 'Otkazivanje', text: 'Ako ne možeš da dođeš, javi nam najmanje 24 sata ranije, da termin dobije neko drugi.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

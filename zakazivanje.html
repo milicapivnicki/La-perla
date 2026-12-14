@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakazivanje</title>
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Cinzel+Decorative:wght@400&amp;family=Jost:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html,body{margin:0;padding:0;background:#FCFAF9;color:#231F20;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#231F20;text-decoration:none}
+a:hover{color:#6B6265}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FCFAF9;overflow-x:clip;display:flex;flex-direction:column">
+
+  <header style="position:sticky;top:0;z-index:10;padding:0 24px;background:#FCFAF9;border-bottom:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="/" style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/la-perla-cvet.png" alt="" style="height:30px;width:auto;display:block">
+        <span style="font-family:'Cinzel Decorative',serif;font-size:24px;letter-spacing:0.02em;line-height:1">La Perla</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:36px">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:28px;font-size:15px">
+          <div style="position:relative">
+            <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font:inherit;font-weight:500;color:#231F20;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px">Usluge i cene<svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="transform:{{ chevron }};transition:transform .2s"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:calc(100% + 22px);left:-20px;min-width:200px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:8px;display:flex;flex-direction:column">
+                <a href="kosa.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Kosa</a>
+                <a href="telo.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Telo</a>
+                <a href="lice-i-sminka.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Lice i šminka</a>
+                <a href="manikir-i-pedikir.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Manikir i pedikir</a>
+                <a href="/#usluge" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:8px;border-top:1px solid #EADBE0;font-weight:500" style-hover="background:#FBEAEE">Vidi sve<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+              </div>
+            </sc-if>
+          </div>
+          <a href="o-nama.html">O nama</a>
+        </nav>
+      </sc-if>
+      <a href="zakazivanje.html" style="font-size:15px;font-weight:500;padding:10px 18px;background:#F6CAD5;border:1px solid #F6CAD5;border-radius:8px">Zakazivanje</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:clamp(32px,5vw,56px) 24px clamp(40px,5vw,64px);flex:1">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:1">Zakaži termin</h1>
+          <p style="margin:0;font-size:18px;line-height:1.6;color:#4A4245;max-width:46ch">Izaberi uslugu, dan i sat. Ako želiš više usluga isti dan, dodaj ih jednu po jednu.</p>
+        </div>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;gap:20px;font-size:14px;color:#6B6265">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+            <li style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;{{ st.dot }}">{{ st.n }}</span><span style="{{ st.txt }}">{{ st.label }}</span></li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px clamp(32px,5vw,64px);align-items:start;border-top:1px solid #D8C3C9;padding-top:32px">
+
+          <div style="display:flex;flex-direction:column;gap:28px">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">1. Šta radimo?</h2>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font:inherit;text-align:left;cursor:pointer;color:#231F20;padding:18px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;{{ c.style }}"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Marcellus',serif;font-size:24px;line-height:1.2">{{ c.title }}</span><span style="font-size:14px;color:#6B6265">{{ c.sub }}</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{ hasCat }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <span id="tretman-label" style="font-size:15px;font-weight:500">Izaberi tretman</span>
+                <button type="button" onClick="{{ toggleDrop }}" aria-expanded="{{ dropOpen }}" aria-labelledby="tretman-label" style="font:inherit;font-size:16px;text-align:left;cursor:pointer;color:#231F20;padding:14px 16px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="{{ dropTxt }}">{{ dropLabel }}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="transform:{{ dropChevron }};transition:transform .2s;flex:none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+                <sc-if value="{{ dropOpen }}" hint-placeholder-val="{{ false }}">
+                  <div role="listbox" aria-labelledby="tretman-label" style="border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;max-height:360px;overflow-y:auto;padding:6px">
+                    <sc-for list="{{ serviceGroups }}" as="gr" hint-placeholder-count="2">
+                      <div style="display:flex;flex-direction:column">
+                        <span style="padding:12px 10px 6px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">{{ gr.label }}</span>
+                        <sc-for list="{{ gr.items }}" as="o" hint-placeholder-count="3">
+                          <button type="button" role="option" aria-selected="{{ o.on }}" onClick="{{ o.pick }}" style="font:inherit;text-align:left;cursor:pointer;color:#231F20;border:0;border-radius:6px;padding:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;{{ o.style }}" style-hover="background:#FBEAEE"><span style="font-size:15px">{{ o.name }}</span><span style="font-size:13px;color:#6B6265;white-space:nowrap">{{ o.meta }}</span></button>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ askMore }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:8px;background:#FBEAEE;border:1px solid #F6CAD5">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">Izabrala si</span>
+                  <span style="font-size:17px;font-weight:500">{{ current.service }}</span>
+                  <span style="font-size:15px;color:#4A4245">{{ current.when }}</span>
+                </div>
+                <p style="margin:0;font-family:'Marcellus',serif;font-size:24px;line-height:1.25">Da li želiš još nešto?</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <button type="button" onClick="{{ addMore }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#231F20;padding:12px 20px;border-radius:8px;background:#FCFAF9;border:1px solid #D9A3B2">Da, dodaj još jednu uslugu</button>
+                  <button type="button" onClick="{{ goDetails }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#FCFAF9;padding:12px 20px;border-radius:8px;background:#231F20;border:1px solid #231F20">Ne, idem dalje</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;border-top:1px solid #D8C3C9">
+                <span style="padding:16px 0 8px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">Već dodato</span>
+                <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="1">
+                  <div style="padding:14px 0;border-bottom:1px solid #EADBE0;display:flex;justify-content:space-between;align-items:center;gap:16px">
+                    <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:500">{{ r.service }}</span><span style="font-size:14px;color:#6B6265">{{ r.when }}</span></div>
+                    <button type="button" onClick="{{ r.remove }}" aria-label="Ukloni {{ r.service }}" style="font:inherit;font-size:14px;cursor:pointer;color:#6B6265;background:none;border:0;padding:6px;text-decoration:underline">Ukloni</button>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ showSkip }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{ goDetailsCart }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#231F20;background:none;border:0;padding:16px 0 0;display:flex;align-items:center;gap:8px;align-self:flex-start">Nastavi na podatke<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:24px;{{ rightDim }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">2. Dan i sat</h2>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button type="button" onClick="{{ prevMonth }}" disabled="{{ prevDisabled }}" aria-label="Prethodni mesec" style="width:36px;height:36px;border-radius:8px;border:1px solid #D8C3C9;background:#FCFAF9;cursor:pointer;display:flex;align-items:center;justify-content:center;{{ prevStyle }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="#C98497" stroke-width="1.6"></path></svg></button>
+                <span style="min-width:132px;text-align:center;font-size:16px;font-weight:500">{{ monthLabel }}</span>
+                <button type="button" onClick="{{ nextMonth }}" aria-label="Sledeći mesec" style="width:36px;height:36px;border-radius:8px;border:1px solid #D8C3C9;background:#FCFAF9;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="#C98497" stroke-width="1.6"></path></svg></button>
+              </div>
+            </div>
+
+            <sc-if value="{{ noService }}" hint-placeholder-val="{{ true }}">
+              <p style="margin:0;font-size:15px;color:#6B6265">Prvo izaberi uslugu i tretman levo, pa ti pokazujemo slobodne dane.</p>
+            </sc-if>
+
+            <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+              <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
+                <span style="text-align:center;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6265;padding-bottom:4px">{{ w }}</span>
+              </sc-for>
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+                <button type="button" onClick="{{ d.pick }}" disabled="{{ d.disabled }}" aria-label="{{ d.aria }}" style="font:inherit;font-size:15px;aspect-ratio:1/1;min-height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0;{{ d.style }}">{{ d.label }}</button>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#4A4245">
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#F6CAD5"></span>Slobodno</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#D68CA1"></span>Izabrano</span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#EBE5E5"></span>Zauzeto ili zatvoreno</span>
+            </div>
+
+            <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #D8C3C9;padding-top:20px">
+                <span style="font-size:16px;font-weight:500">{{ dateLabel }}</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px">
+                  <sc-for list="{{ slots }}" as="s" hint-placeholder-count="12">
+                    <button type="button" onClick="{{ s.pick }}" disabled="{{ s.disabled }}" aria-label="{{ s.aria }}" style="font:inherit;font-size:15px;padding:11px 0;border-radius:8px;{{ s.style }}">{{ s.t }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px clamp(32px,5vw,64px);align-items:start;border-top:1px solid #D8C3C9;padding-top:32px">
+          <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px">
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1.2">3. Tvoji podaci</h2>
+              <p style="margin:0;font-size:14px;color:#6B6265">Polja označena zvezdicom<span style="color:#C47790"> *</span> su obavezna.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
+              <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500"><span>Ime<span aria-hidden="true" style="color:#C47790"> *</span></span><input required aria-required="true" type="text" autocomplete="given-name" value="{{ f.ime }}" onChange="{{ setIme }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 14px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;color:#231F20"></label>
+              <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500"><span>Prezime<span aria-hidden="true" style="color:#C47790"> *</span></span><input required aria-required="true" type="text" autocomplete="family-name" value="{{ f.prezime }}" onChange="{{ setPrezime }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 14px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;color:#231F20"></label>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500"><span>Kontakt telefon<span aria-hidden="true" style="color:#C47790"> *</span></span><input required aria-required="true" type="tel" autocomplete="tel" placeholder="06x xxx xxxx" value="{{ f.telefon }}" onChange="{{ setTelefon }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 14px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;color:#231F20"></label>
+            <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500"><span>Mejl adresa</span><input type="email" autocomplete="email" placeholder="ime@primer.com" value="{{ f.mejl }}" onChange="{{ setMejl }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 14px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;color:#231F20"></label>
+            <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500"><span>Napomena <span style="font-weight:400;color:#6B6265">(nije obavezno)</span></span><textarea rows="3" placeholder="Npr. alergija na neki preparat, želiš određenu radnicu ili dolaziš sa gelom iz drugog salona" value="{{ f.napomena }}" onChange="{{ setNapomena }}" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;padding:13px 14px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;color:#231F20;resize:vertical"></textarea></label>
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin:0;font-size:15px;color:#9E3A55">{{ error }}</p>
+            </sc-if>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+              <button type="submit" disabled="{{ cantSubmit }}" style="font:inherit;font-size:16px;font-weight:500;color:#231F20;padding:15px 26px;border-radius:8px;background:#F6CAD5;border:1px solid #F6CAD5;{{ submitStyle }}">Potvrdi termin</button>
+              <button type="button" onClick="{{ backToPick }}" style="font:inherit;font-size:15px;cursor:pointer;color:#4A4245;background:none;border:0;padding:8px;text-decoration:underline">Nazad na izbor termina</button>
+            </div>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#4A4245"><strong style="font-weight:500;color:#231F20">Zašto tražimo mejl?</strong> Na mejl ti šaljemo potvrdu zakazanog termina, da uvek imaš pri ruci dan, sat i uslugu. Nije obavezan, ali bismo voleli da ti potvrda ostane.</p>
+          <div style="display:flex;flex-direction:column;padding:24px;border-radius:8px;background:#FBEAEE;border:1px solid #F6CAD5">
+            <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265;padding-bottom:8px">Tvoj termin</span>
+            <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="1">
+              <div style="padding:14px 0;border-bottom:1px solid #D9A3B2;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:16px;font-weight:500">{{ r.service }}</span>
+                <span style="font-size:14px;color:#4A4245">{{ r.when }}</span>
+                <span style="font-size:14px;color:#4A4245">{{ r.price }} · {{ r.min }} min</span>
+              </div>
+            </sc-for>
+            <p style="margin:0;padding-top:14px;font-size:14px;line-height:1.5;color:#4A4245">Plaćaš u salonu, gotovinom ili karticom.</p>
+            <div style="display:flex;flex-direction:column;gap:6px;padding-top:14px;font-size:14px;line-height:1.5;color:#4A4245">
+              <span style="font-weight:500;color:#231F20">Otkazivanje</span>
+              <span>Ako otkažeš najmanje 24 sata pre termina, ne plaćaš ništa.</span>
+              <span>Ako otkažeš 12 sati pre termina, plaćaš pola cene termina.</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </section>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-labelledby="hvala" style="position:fixed;inset:0;z-index:50;background:rgba(35,31,32,0.45);display:flex;align-items:center;justify-content:center;padding:24px">
+      <div style="width:100%;max-width:520px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:clamp(28px,5vw,44px);display:flex;flex-direction:column;gap:20px">
+        <img src="/assets/la-perla-cvet.png" alt="" style="height:36px;width:auto;align-self:flex-start">
+        <h2 id="hvala" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.15">Hvala na poverenju.</h2>
+        <sc-if value="{{ hasMejl }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Uskoro će ti stići mejl sa potvrdom termina na {{ f.mejl }}.</p></sc-if>
+        <sc-if value="{{ noMejl }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Uskoro će ti stići poruka sa potvrdom termina na {{ f.telefon }}.</p></sc-if>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #D8C3C9">
+          <sc-for list="{{ cartRows }}" as="r" hint-placeholder-count="1">
+            <p style="margin:0;padding:14px 0;border-bottom:1px solid #EADBE0;font-size:16px;line-height:1.5">Vidimo se <strong style="font-weight:500">{{ r.seeYou }}</strong> na adresi <strong style="font-weight:500">Nikole Kujundžića 6, 24000 Subotica</strong>. {{ r.service }}.</p>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="/" style="font-size:16px;font-weight:500;padding:14px 24px;border-radius:8px;background:#F6CAD5;border:1px solid #F6CAD5">Nazad na početnu</a>
+          <button type="button" onClick="{{ resetAll }}" style="font:inherit;font-size:15px;cursor:pointer;color:#4A4245;background:none;border:0;padding:8px;text-decoration:underline">Zakaži još jedan termin</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="padding:40px 24px;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#6B6265">
+      <span style="font-family:'Marcellus',serif;font-size:18px;color:#231F20">La perla · Salon lepote</span>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <a href="o-nama.html" style="color:#6B6265">O nama i kontakt</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, step: 'pick', cat: null, service: '', date: null, time: null, cart: [], monthOff: 0, f: { ime: '', prezime: '', telefon: '', mejl: '', napomena: '' }, error: '' };
+  componentDidMount() {
+    this.onResize = () => this.setState({ wide: window.innerWidth > 768 });
+    window.addEventListener('resize', this.onResize);
+    this.onDoc = (e) => { if (this.state.menuOpen && !e.target.closest('nav')) this.setState({ menuOpen: false }); };
+    document.addEventListener('click', this.onDoc);
+    try { let u = new URLSearchParams(window.location.search).get('usluga'); u = ({ frizer: 'kosa', manikir: 'nokti', pedikir: 'nokti' })[u] || u; if (u && this.data()[u]) this.setState({ cat: u }); } catch (e) {}
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onDoc); }
+  data() {
+    const L = (name, min, p, from) => ({ name, min, price: (from ? 'od ' : '') + p + ' din' });
+    return {
+      kosa: { title: 'Kosa', sub: 'Šišanje, farbanje, svečane frizure', groups: [
+        { label: 'Šišanje i feniranje', list: [L('Žensko šišanje', 45, '1.800', 1), L('Šišanje šiški', 15, '600'), L('Feniranje', 40, '1.200', 1), L('Talasi', 50, '1.500', 1)] },
+        { label: 'Farbanje', list: [L('Farbanje izrastka', 90, '3.200', 1), L('Farbanje cele dužine', 120, '3.800', 1), L('Toniranje', 45, '2.000', 1), L('Skidanje boje', 150, '4.500', 1)] },
+        { label: 'Pramenovi i balayage', list: [L('Pramenovi folijom', 150, '5.000', 1), L('Balayage', 180, '6.500', 1), L('Konsultacija pre farbanja', 15, '1.000')] },
+        { label: 'Svečane frizure', list: [L('Punđa ili polupunđa', 60, '3.500'), L('Proba frizure', 90, '3.000'), L('Frizura za mladu', 120, '9.000')] },
+        { label: 'Nega kose', list: [L('Keratinski tretman', 150, '6.000', 1), L('Maska i masaža glave', 20, '700', 1)] } ] },
+      nokti: { title: 'Manikir i pedikir', sub: 'Gel lak, nadogradnja, pedikir, nega stopala', groups: [
+        { label: 'Manikir', list: [L('Klasičan manikir', 40, '1.200'), L('Manikir sa običnim lakom', 50, '1.500'), L('Parafinsko pakovanje za ruke', 20, '700')] },
+        { label: 'Gel lak', list: [L('Gel lak', 60, '2.200'), L('Gel lak u francuskom stilu', 75, '2.600'), L('Skidanje gel laka', 20, '500')] },
+        { label: 'Ojačavanje i nadogradnja', list: [L('Ojačavanje gelom', 75, '2.600'), L('Ojačavanje akrigelom', 80, '2.800'), L('Nadogradnja gelom', 120, '3.800'), L('Korekcija nadogradnje', 90, '3.000')] },
+        { label: 'Nail art', list: [L('Nail art, jedan nokat', 5, '150'), L('Nail art, svih deset', 30, '800')] },
+        { label: 'Pedikir', list: [L('Estetski pedikir', 50, '1.800'), L('Pedikir sa običnim lakom', 60, '2.100'), L('Gel lak na nogama', 70, '2.600'), L('Spa pedikir', 75, '3.000')] },
+        { label: 'Nega stopala', list: [L('Medicinski pedikir', 60, '2.500'), L('Regade, sređivanje peta', 45, '2.000'), L('Tretman uraslog nokta', 30, '1.500'), L('Uklanjanje žuljeva i zadebljanja', 30, '1.200'), L('Parafinsko pakovanje za stopala', 20, '800')] } ] },
+      lice: { title: 'Lice i šminka', sub: 'Nega lica, trepavice, obrve, šminkanje', groups: [
+        { label: 'Nega lica', list: [L('Osnovna nega lica', 60, '3.000'), L('Probiotic tretman', 75, '4.500'), L('Oxyfy tretman', 75, '4.800')] },
+        { label: 'Trepavice', list: [L('Lifting trepavica', 60, '2.800'), L('Nadogradnja trepavica', 120, '4.000'), L('Korekcija nadogradnje trepavica', 75, '2.800')] },
+        { label: 'Obrve', list: [L('Čupanje i oblikovanje obrva', 20, '800')] },
+        { label: 'Šminkanje', list: [L('Dnevno šminkanje', 45, '2.500'), L('Svečano šminkanje', 60, '3.500')] } ] },
+      telo: { title: 'Telo', sub: 'Masaže, maderoterapija, epilacija', groups: [
+        { label: 'Masaže', list: [L('Relaks masaža', 60, '3.000'), L('Terapeutska masaža', 60, '3.500'), L('Anticelulit masaža', 45, '3.000'), L('Prenatalna masaža', 60, '3.500')] },
+        { label: 'Maderoterapija', list: [L('Maderoterapija', 60, '3.500')] },
+        { label: 'Epilacija', list: [L('Epilacija', 30, '1.500', 1)] } ] }
+    };
+  }
+  find(cat, name) { const D = this.data()[cat]; for (const g of D.groups) { const it = g.list.find(x => x.name === name); if (it) return it; } return null; }
+  key(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
+  slotTimes(d) { const end = 20; const out = []; for (let h = 8; h < end; h++) { out.push((h < 10 ? '0' : '') + h + ':00'); out.push((h < 10 ? '0' : '') + h + ':30'); } return out; }
+  slotFree(d, t) {
+    const k = this.key(d);
+    if (this.state.cart.some(c => c.dateKey === k && c.time === t)) return false;
+    const now = new Date();
+    if (this.key(now) === k) { const [hh, mm] = t.split(':').map(Number); if (hh * 60 + mm <= now.getHours() * 60 + now.getMinutes() + 60) return false; }
+    return this.hash(k + t) % 100 >= 42;
+  }
+  dayOpen(d) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    if (d < today || d.getDay() === 0) return false;
+    if (this.hash(this.key(d)) % 9 === 0) return false;
+    return this.slotTimes(d).some(t => this.slotFree(d, t));
+  }
+  fmt(d, acc) {
+    const dn = acc ? ['nedelju', 'ponedeljak', 'utorak', 'sredu', 'četvrtak', 'petak', 'subotu'] : ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
+    const mg = ['januara', 'februara', 'marta', 'aprila', 'maja', 'juna', 'jula', 'avgusta', 'septembra', 'oktobra', 'novembra', 'decembra'];
+    return dn[d.getDay()] + ', ' + d.getDate() + '. ' + mg[d.getMonth()];
+  }
+  pushCurrent(s) {
+    const D = this.data()[s.cat]; const it = this.find(s.cat, s.service);
+    return s.cart.concat([{ cat: s.cat, service: D.title + ': ' + s.service, min: it ? it.min : '', price: it ? it.price : '', date: s.date, dateKey: this.key(s.date), time: s.time }]);
+  }
+  renderVals() {
+    const s = this.state; const D = this.data();
+    const MN = ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Jun', 'Jul', 'Avgust', 'Septembar', 'Oktobar', 'Novembar', 'Decembar'];
+    const base = new Date(); const first = new Date(base.getFullYear(), base.getMonth() + s.monthOff, 1);
+    const lead = (first.getDay() + 6) % 7; const dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const ready = !!(s.cat && s.service);
+    const days = [];
+    for (let i = 0; i < lead; i++) days.push({ label: '', disabled: true, aria: '', style: 'visibility:hidden;border:0', pick: null });
+    for (let n = 1; n <= dim; n++) {
+      const d = new Date(first.getFullYear(), first.getMonth(), n);
+      const open = this.dayOpen(d); const sel = s.date && this.key(s.date) === this.key(d);
+      let style = 'background:#EBE5E5;border:1px solid #EBE5E5;color:#8A8285;cursor:not-allowed';
+      if (open) style = 'background:#F6CAD5;border:1px solid #F6CAD5;color:#231F20;cursor:pointer';
+      if (open && sel) style = 'background:#D68CA1;border:1px solid #C47790;color:#231F20;font-weight:500;cursor:pointer';
+      days.push({ label: String(n), disabled: !open || !ready, aria: this.fmt(d) + (open ? ', slobodno' : ', zauzeto'), style, pick: () => this.setState({ date: d, time: null }) });
+    }
+    const slots = s.date ? this.slotTimes(s.date).map(t => {
+      const free = this.slotFree(s.date, t); const sel = s.time === t;
+      let style = 'background:#EBE5E5;border:1px solid #EBE5E5;color:#8A8285;cursor:not-allowed;text-decoration:line-through';
+      if (free) style = 'background:#F6CAD5;border:1px solid #F6CAD5;color:#231F20;cursor:pointer';
+      if (free && sel) style = 'background:#D68CA1;border:1px solid #C47790;color:#231F20;font-weight:500;cursor:pointer';
+      return { t, disabled: !free, aria: t + (free ? ', slobodno' : ', zauzeto'), style, pick: () => this.setState({ time: t }) };
+    }) : [];
+    const cartRows = s.cart.map((c, i) => ({ service: c.service, when: this.fmt(c.date) + ' u ' + c.time, seeYou: 'u ' + this.fmt(c.date, true) + ' u ' + c.time, price: c.price, min: c.min, remove: () => this.setState(st => ({ cart: st.cart.filter((_, j) => j !== i) })) }));
+    const stepIdx = s.step === 'pick' ? 0 : 1;
+    const steps = ['Usluga i termin', 'Tvoji podaci'].map((label, i) => ({ n: String(i + 1), label,
+      dot: i === stepIdx ? 'background:#D68CA1;color:#231F20' : (i < stepIdx ? 'background:#F6CAD5;color:#231F20' : 'border:1px solid #D8C3C9;color:#6B6265'),
+      txt: i === stepIdx ? 'color:#231F20;font-weight:500' : '' }));
+    const setF = (k) => (e) => { const v = e.target.value; this.setState(st => ({ f: Object.assign({}, st.f, { [k]: v }), error: '' })); };
+    const askMore = !!(ready && s.date && s.time);
+    const cur = askMore ? { service: D[s.cat].title + ': ' + s.service, when: this.fmt(s.date) + ' u ' + s.time } : { service: '', when: '' };
+    return {
+      wide: s.wide,
+      menuOpen: !!s.menuOpen,
+      chevron: s.menuOpen ? 'rotate(180deg)' : 'none',
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      steps,
+      isPick: s.step === 'pick', isDetails: s.step === 'details' || s.step === 'done', isDone: s.step === 'done',
+      cats: ['kosa', 'telo', 'lice', 'nokti'].map(k => ({ title: D[k].title, sub: D[k].sub, on: s.cat === k,
+        style: s.cat === k ? 'background:#FBEAEE;border:1px solid #D68CA1' : 'background:#FCFAF9;border:1px solid #D8C3C9',
+        pick: () => this.setState({ cat: k, service: '', date: null, time: null, dropOpen: true }) })),
+      hasCat: !!s.cat,
+      dropOpen: !!s.dropOpen, dropChevron: s.dropOpen ? 'rotate(180deg)' : 'none',
+      dropLabel: s.service || 'Izaberi iz liste', dropTxt: s.service ? '' : 'color:#6B6265',
+      toggleDrop: () => this.setState(st => ({ dropOpen: !st.dropOpen })),
+      serviceGroups: s.cat ? D[s.cat].groups.map(g => ({ label: g.label, items: g.list.map(o => ({ name: o.name, meta: o.min + ' min · ' + o.price, on: s.service === o.name,
+        style: s.service === o.name ? 'background:#FBEAEE;font-weight:500' : 'background:none',
+        pick: () => this.setState({ service: o.name, date: null, time: null, dropOpen: false }) })) })) : [],
+      askMore, current: cur,
+      addMore: () => this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, dropOpen: false })),
+      goDetails: () => this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, step: 'details' })),
+      goDetailsCart: () => this.setState({ cat: null, service: '', date: null, time: null, step: 'details' }),
+      hasCart: s.cart.length > 0, showSkip: s.cart.length > 0 && !askMore, cartRows,
+      rightDim: ready ? '' : 'opacity:0.55',
+      noService: !ready,
+      monthLabel: MN[first.getMonth()] + ' ' + first.getFullYear(),
+      prevDisabled: s.monthOff === 0, prevStyle: s.monthOff === 0 ? 'opacity:0.4;cursor:not-allowed' : '',
+      prevMonth: () => this.setState(st => ({ monthOff: Math.max(0, st.monthOff - 1) })),
+      nextMonth: () => this.setState(st => ({ monthOff: Math.min(3, st.monthOff + 1) })),
+      weekdays: ['Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub', 'Ned'],
+      days, hasDate: !!(ready && s.date), dateLabel: s.date ? 'Slobodni termini za ' + this.fmt(s.date) : '', slots,
+      f: s.f, setIme: setF('ime'), setPrezime: setF('prezime'), setTelefon: setF('telefon'), setMejl: setF('mejl'), setNapomena: setF('napomena'),
+      cantSubmit: !(s.f.ime.trim() && s.f.prezime.trim() && s.f.telefon.trim()), submitStyle: (s.f.ime.trim() && s.f.prezime.trim() && s.f.telefon.trim()) ? 'cursor:pointer' : 'cursor:not-allowed;opacity:0.5',
+      hasMejl: !!s.f.mejl.trim(), noMejl: !s.f.mejl.trim(),
+      hasError: !!s.error, error: s.error,
+      submit: (e) => { e.preventDefault(); const f = this.state.f;
+        if (!f.ime.trim() || !f.prezime.trim() || !f.telefon.trim()) { this.setState({ error: 'Popuni ime, prezime i kontakt telefon, da možemo da ti potvrdimo termin.' }); return; }
+        if (f.mejl.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.mejl.trim())) { this.setState({ error: 'Proveri mejl adresu ili ostavi polje prazno.' }); return; }
+        if (!this.state.cart.length) { this.setState({ error: 'Nisi izabrala nijedan termin.' }); return; }
+        this.setState({ step: 'done', error: '' }); },
+      backToPick: () => this.setState({ step: 'pick' }),
+      resetAll: () => this.setState({ step: 'pick', cat: null, service: '', date: null, time: null, cart: [], f: { ime: '', prezime: '', telefon: '', mejl: '', napomena: '' }, error: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

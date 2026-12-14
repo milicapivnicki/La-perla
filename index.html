@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>La Perla — studio lepote, Subotica</title>
+<link rel="icon" href="/assets/la-perla-cvet.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Cinzel+Decorative:wght@400&amp;family=Jost:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#FCFAF9;color:#231F20;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#231F20;text-decoration:none}
+a:hover{color:#6B6265}
+@media (min-width:861px){.hero-grid{grid-template-columns:auto minmax(0,1fr) !important;column-gap:56px !important}}
+@media (min-width:601px){.hero-copy{width:fit-content;max-width:100%}.hero-copy .lead{width:0;min-width:100%}.hero-title{width:fit-content;max-width:100%}.hero-title>span{text-align:justify;text-align-last:justify}.hero-title>span:last-child{text-align-last:left}}
+@media (min-width:601px){.lead{text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em}}
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc{padding:36px 22px;border-left:1px solid #EADBE0}
+.svc:first-child{padding-left:0;border-left:0}
+.svc:last-child{padding-right:0}
+@media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{padding:32px 24px;border-top:1px solid #EADBE0}.svc:nth-child(odd){padding-left:0;border-left:0}.svc:nth-child(even){padding-right:0}.svc:nth-child(-n+2){border-top:0}}
+@media (max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}.svc,.svc:nth-child(even){padding:28px 0;border-left:0;border-top:1px solid #EADBE0}.svc:first-child{border-top:0}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FCFAF9;overflow-x:clip">
+
+  <header style="position:sticky;top:0;z-index:10;padding:0 24px;background:#FCFAF9;border-bottom:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#" style="display:flex;align-items:center;gap:12px">
+        <img src="/assets/la-perla-cvet.png" alt="" style="height:30px;width:auto;display:block">
+        <span style="font-family:'Cinzel Decorative',serif;font-size:24px;letter-spacing:0.02em;line-height:1">La Perla</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:36px">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:28px;font-size:15px">
+          <div style="position:relative">
+            <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font:inherit;color:#231F20;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px">Usluge i cene<svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="transform:{{ chevron }};transition:transform .2s"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#C98497" stroke-width="1.4"></path></svg></button>
+            <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:calc(100% + 22px);left:-20px;min-width:200px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:8px;display:flex;flex-direction:column">
+                <a href="kosa.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Kosa</a>
+                <a href="telo.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Telo</a>
+                <a href="lice-i-sminka.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Lice i šminka</a>
+                <a href="manikir-i-pedikir.html" onClick="{{ closeMenu }}" style="padding:12px 14px;border-top:1px solid #EADBE0;border-radius:6px;display:flex;align-items:center;gap:16px;white-space:nowrap" style-hover="background:#FBEAEE">Manikir i pedikir</a>
+                <a href="#usluge" onClick="{{ closeMenu }}" style="padding:12px 14px;border-radius:6px;display:flex;align-items:center;gap:8px;border-top:1px solid #EADBE0;font-weight:500" style-hover="background:#FBEAEE">Vidi sve<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+              </div>
+            </sc-if>
+          </div>
+          <a href="o-nama.html">O nama</a>
+        </nav>
+      </sc-if>
+      <a href="zakazivanje.html" style="font-size:15px;font-weight:500;padding:10px 18px;background:#F6CAD5;border:1px solid #F6CAD5;border-radius:8px">Zakazivanje</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:clamp(40px,6vw,72px) 24px clamp(40px,5vw,64px)">
+    <div class="hero-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
+      <div class="hero-copy" style="display:flex;flex-direction:column;gap:28px">
+        <span style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#6B6265">Kosa · Telo · Lice · Nokti</span>
+        <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1.08;letter-spacing:-0.01em;display:flex;flex-direction:column"><span>Vaša destinacija</span><span>za negu, lepotu</span><span>i opuštanje</span></h1>
+        <p class="lead" style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4245; max-width: none; text-wrap: pretty">U La perli radimo kosu, nokte, negu lica, šminku i masaže u istom prostoru. Možeš da dođeš na farbanje i da za isti dolazak uradiš&nbsp;i&nbsp;nokte.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
+          <a href="#usluge" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #F6CAD5">Pogledaj usluge</a>
+        </div>
+      </div>
+      <div style="width:100%;min-height:360px;align-self:stretch;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/assets/foto/hero.jpg') 55% 66%/cover no-repeat;display:flex;align-items:flex-end;padding:20px">
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="usluge" style="padding:clamp(32px,5vw,64px) 24px 0;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;max-width:14ch">Šta radimo</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Četiri oblasti, sve na jednom mestu. Tačne cene i trajanje svakog tretmana su na stranici svake oblasti.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="svc-grid" style="border-top:1px solid #D8C3C9">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+          <div class="svc" style="display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:20px;align-content:start">
+            <div style="display:flex;flex-direction:column;gap:6px;padding-bottom:18px;border-bottom:1px solid #EADBE0">
+              <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(22px,2.1vw,27px);line-height:1.2;white-space:nowrap">{{ s.title }}</h3>
+              <span style="font-size:14px;line-height:1.4;color:#6B6265">{{ s.sub }}</span>
+            </div>
+            <p style="margin:0;font-size:15.5px;line-height:1.65;color:#4A4245;text-align:left;hyphens:none;text-wrap:pretty;padding-bottom:20px;border-bottom:1px solid #EADBE0">{{ s.text }}</p>
+            <a href="{{ s.href }}" style="font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px"><span>Cene za {{ s.short }}</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+
+  <section style="padding:clamp(40px,5vw,64px) 24px;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3">
+        <div style="display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;align-content:start">
+          <sc-if value="{{ f.iShield }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 23 6.5V13c0 5.5-4 9.5-9 12-5-2.5-9-6.5-9-12V6.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="m10 14 3 3 5.5-6" stroke="#C98497" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{ f.iHeart }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23C8 18.5 4.5 15 4.5 10.5c0-3 2.3-5 5-5 2 0 3.5 1.2 4.5 2.8 1-1.6 2.5-2.8 4.5-2.8 2.7 0 5 2 5 5 0 4.5-3.5 8-9.5 12.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{ f.iCup }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 11h13v5c0 3.9-2.9 7-6.5 7S6 19.9 6 16Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="M19 13h1.5a3 3 0 0 1 0 6H19M10 4.5c-1 1.5 1 2.5 0 4M14.5 4.5c-1 1.5 1 2.5 0 4" stroke="#C98497" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-if>
+          <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:26px;line-height:1.2">{{ f.title }}</h3>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;max-width:none;text-align:justify;text-align-last:left;hyphens:none;word-spacing:{{ f.ws }};letter-spacing:{{ f.ls }}">{{ f.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+
+  <section id="kontakt" style="padding:clamp(40px,5vw,64px) 24px;background:#FBEAEE">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,80px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,4.5vw,52px);line-height:1.1;display:flex;flex-direction:column"><span>Izabrala si?</span><span>Pogledaj cene i</span><span>slobodne termine.</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#usluge" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Usluge i cene</a>
+          <a href="o-nama.html" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #231F20">O nama</a>
+        </div>
+      </div>
+      <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:18px 32px;font-size:16px;line-height:1.5;border-top:1px solid #D9A3B2;padding-top:24px">
+        <dt style="color:#6B6265">Adresa</dt><dd style="margin:0">Nikole Kujundžića 6, 24000 Subotica</dd>
+        <dt style="color:#6B6265">Pon - sub</dt><dd style="margin:0">08 - 20h</dd>
+        <dt style="color:#6B6265">Nedelja</dt><dd style="margin:0">Zatvoreno</dd>
+        <dt style="color:#6B6265">Telefon</dt><dd style="margin:0;display:flex;flex-direction:column;gap:4px"><a href="tel:+38124515600" style="text-decoration:underline;text-decoration-color:#D68CA1;text-underline-offset:3px">024/515-600</a><a href="tel:+381652515600" style="text-decoration:underline;text-decoration-color:#D68CA1;text-underline-offset:3px">065/2515-600</a></dd>
+        <dt style="color:#6B6265">Instagram</dt><dd style="margin:0"><a href="https://www.instagram.com/laperla_studiolepote/" target="_blank" rel="noopener" style="text-decoration:underline;text-decoration-color:#D68CA1;text-underline-offset:3px">@laperla_studiolepote</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer style="padding:40px 24px;border-top:1px solid #D8C3C9">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:#6B6265">
+      <span style="font-family:'Marcellus',serif;font-style:italic;font-size:18px;color:#231F20">La perla · Salon lepote</span>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <a href="o-nama.html" style="color:#6B6265">O nama i kontakt</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, w: typeof window === 'undefined' ? 1200 : window.innerWidth };
+  componentDidMount() {
+    this.onResize = () => this.setState({ wide: window.innerWidth > 768, w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onDoc = (e) => { if (this.state.menuOpen && !e.target.closest('nav')) this.setState({ menuOpen: false }); };
+    document.addEventListener('click', this.onDoc);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onDoc); }
+  renderVals() {
+    return {
+      wide: this.state.wide,
+      menuOpen: !!this.state.menuOpen,
+      chevron: this.state.menuOpen ? 'rotate(180deg)' : 'none',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      workCols: this.state.w >= 560 ? 3 : 2,
+      radoviH: this.state.wide ? 'calc(100vh - 68px)' : 'auto',
+      workRows: this.state.wide ? 'repeat(2,minmax(0,1fr))' : 'none',
+      imgMin: this.state.wide ? '0px' : '200px',
+      services: [
+        { href: 'kosa.html', title: 'Kosa', sub: 'šišanje, farbanje, frizure', short: 'kosu', text: 'Pre farbanja pogledamo kosu na dnevnom svetlu i kažemo ti iskreno da li nijansa sa slike može iz tvoje osnove.', items: ['Šišanje i feniranje', 'Farbanje i izbeljivanje', 'Balayage i pramenovi', 'Svečane frizure i punđe'] },
+        { href: 'telo.html', title: 'Telo', sub: 'masaže, maderoterapija, epilacija', short: 'telo', text: 'Pre prve masaže pitamo te gde te boli i šta želiš, opuštanje ili rad na napetim mišićima. Pre epilacije ti kažemo kako da pripremiš kožu.', items: ['Relaks i terapeutska masaža', 'Prenatalna masaža', 'Maderoterapija', 'Epilacija'] },
+        { href: 'lice-i-sminka.html', title: 'Lice i šminka', sub: 'nega, trepavice, obrve, šminkanje', short: 'lice i šminku', text: 'Tretmane lica radimo uz Mesmerie kozmetiku. Pre prvog tretmana pogledamo kožu, pa tek onda biramo šta radimo.', items: ['Nega lica', 'Probiotic i Oxyfy tretman', 'Trepavice i obrve', 'Šminkanje'] },
+        { href: 'manikir-i-pedikir.html', title: 'Manikir i pedikir', sub: 'gel lak, nadogradnja, nega stopala', short: 'manikir i pedikir', text: 'Gel lak traje dve do tri nedelje. Za urasle nokte, žuljeve i ispucale pete radimo medicinski pedikir i regade.', items: ['Manikir i gel lak', 'Ojačavanje i nadogradnja', 'Pedikir', 'Nega stopala i regade'] }
+      ],
+      guide: [
+        { q: 'Želim nokte koji traju do sledećeg dolaska', a: 'Gel lak na prirodne nokte' },
+        { q: 'Nokti mi pucaju i lome se', a: 'Ojačavanje, pa gel lak' },
+        { q: 'Imam svadbu ili maturu za dve nedelje', a: 'Proba frizure, pa svečana frizura na dan' },
+        { q: 'Hoću promenu, a ne znam koju', a: 'Konsultacija pre farbanja, ne plaćaš je ako ostaneš' }
+      ],
+      works: [
+        { ph: 'BALAYAGE, POGLED S LEĐA', img: 'assets/foto/balayage.jpg', cap: 'Medeni balayage', cat: 'Kosa' },
+        { ph: 'MANIKIR, BLEDO ROZE GEL LAK', img: 'assets/foto/manikir.jpg', cap: 'Francuski u roze tonu', cat: 'Manikir' },
+        { ph: 'SVEČANA PUNĐA, PROFIL', img: 'assets/foto/pundja.jpg', cap: 'Niska punđa za venčanje', cat: 'Kosa' },
+        { ph: 'PEDIKIR, CRVENI GEL LAK', img: 'assets/foto/pedikir.jpg', cap: 'Spa pedikir', cat: 'Pedikir' },
+        { ph: 'NAIL ART, DETALJ BISERA', img: 'assets/foto/nailart.jpg', cap: 'Nokti sa biserima', cat: 'Manikir' },
+        { ph: 'ŠIŠANJE, PRE I POSLE', img: 'assets/foto/bob.jpg', cap: 'Bob do brade', cat: 'Kosa' }
+      ],
+      facts: [
+        { iShield: true, iHeart: false, iCup: false, ws: '-0.28em', ls: '-0.015em', title: 'Sterilni instrumenti', text: 'Instrumente za manikir i pedikir sterilišemo u autoklavu posle svake klijentkinje. Kesicu otvaramo pred tobom.' },
+        { iShield: false, iHeart: true, iCup: false, ws: '-0.04em', ls: '0em', title: 'Jedna stolica, jedna klijentkinja', text: 'Ne zakazujemo dve osobe u isto vreme kod iste radnice. Tvoj termin je samo tvoj.' },
+        { iShield: false, iHeart: false, iCup: true, ws: '-0.04em', ls: '0em', title: 'Kafa i tišina, ako ih želiš', text: 'Neke dolaze da popričaju, neke da odmore glavu. Reci nam na početku, poštujemo oba.' }
+      ],
+      reviews: [
+        { text: 'Rekla mi je da plava sa slike ne ide iz moje crne u jednom dolasku. Uradile smo u dva i izgleda tačno kako sam htela.', name: 'Jelena M.', service: 'Balayage' },
+        { text: 'Gel lak mi je izdržao tri nedelje, a nokti ispod nisu tanji nego pre. To mi se nigde ranije nije desilo.', name: 'Ana P.', service: 'Manikir' },
+        { text: 'Došla sam zbog uraslog nokta koji me mesecima boleo. Posle jednog dolaska mogla sam da obujem cipele.', name: 'Milica S.', service: 'Medicinski pedikir' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
