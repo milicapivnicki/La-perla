@@ -20,6 +20,8 @@ html,body{margin:0;padding:0;background:#FCFAF9;color:#231F20;font-family:'Jost'
 a{color:#231F20;text-decoration:none}
 a:hover{color:#6B6265}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) 520px !important;column-gap:64px !important;align-items:center !important}.hero-copy{width:auto !important;max-width:none !important}.hero-copy>*,.hero-copy .fill{max-width:none !important;width:auto !important;min-width:0 !important}.hero-copy>.hero-title{width:fit-content !important}.hero-img{height:560px !important;align-self:center !important}}
+@media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:56px !important;align-items:stretch !important}.hero-grid>.hero-img.hero-img{height:auto !important;min-height:460px !important;align-self:stretch !important}}
+.hero-slider{scrollbar-width:none}.hero-slider::-webkit-scrollbar{display:none}
 </style>
 </helmet>
 
@@ -57,8 +59,8 @@ a:hover{color:#6B6265}
   <section style="padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(32px,4vw,48px)">
     <div class="hero-grid" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
       <div class="hero-copy" style="display:flex;flex-direction:column;gap:28px">
-        <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-0.01em">O nama</h1>
-        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:46ch;text-wrap:pretty">La Perla je studio lepote u centru Subotice, u Ulici Nikole Kujundžića 6. Kosu, nokte, negu lica, šminku i masaže radimo u istom prostoru, pa za jedan dolazak možeš da uradiš više stvari.</p>
+        <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em">O nama</h1>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:46ch;text-wrap:pretty;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.06em">La Perla je studio lepote u centru Subotice, u Ulici Nikole Kujundžića 6. Kosu, nokte, negu lica, šminku i masaže radimo u istom prostoru, pa za jedan dolazak možeš da uradiš više stvari.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
           <a href="zakazivanje.html" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #F6CAD5">Zakaži termin</a>
           <a href="#kontakt" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #D8C3C9">Kako da nas nađeš</a>

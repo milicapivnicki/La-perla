@@ -21,6 +21,11 @@ a{color:#231F20;text-decoration:none}
 a:hover{color:#6B6265}
 @media (min-width:861px){.hero-grid{grid-template-columns:auto minmax(0,1fr) !important;column-gap:40px !important}.hero-copy{width:fit-content;max-width:100%}.hero-copy .fill{max-width:none !important;width:0;min-width:100%}}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) 520px !important;column-gap:64px !important;align-items:center !important}.hero-copy{width:auto !important;max-width:none !important}.hero-copy>*,.hero-copy .fill{max-width:none !important;width:auto !important;min-width:0 !important}.hero-copy>.hero-title{width:fit-content !important}.hero-img{height:560px !important;align-self:center !important}}
+@media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:56px !important;align-items:stretch !important}.hero-grid>.hero-img.hero-img{height:auto !important;min-height:460px !important;align-self:stretch !important}}
+.hero-slider{scrollbar-width:none}.hero-slider::-webkit-scrollbar{display:none}
+@media (min-width:861px){.hero-sec{min-height:calc(100vh - 81px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
+@media (min-width:1101px){.hero-copy>p{text-wrap:balance;text-align:left !important;text-align-last:left !important;word-spacing:normal !important}}
+@media (min-width:861px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:64px !important}.price-grid h3+p{min-height:calc(1.55em * 2)}}
 </style>
 </helmet>
 
@@ -55,7 +60,7 @@ a:hover{color:#6B6265}
     </div>
   </header>
 
-  <section style="padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(32px,4vw,48px)">
+  <section class="hero-sec" style="padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(32px,4vw,48px)">
     <div class="hero-grid" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
       <div class="hero-copy" style="display:flex;flex-direction:column;gap:28px">
         <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#6B6265">
@@ -64,7 +69,7 @@ a:hover{color:#6B6265}
           <span style="color:#231F20">Lice i šminka</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
-          <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-0.01em;white-space:nowrap">Lice i šminka</h1>
+          <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em;white-space:nowrap">Lice i šminka</h1>
           <a href="zakazivanje.html?usluga=lice" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
         <p class="fill" style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:440px;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em">Nega lica, trepavice, obrve i šminkanje. Za tretmane lica koristimo profesionalnu Mesmerie kozmetiku.</p>
@@ -74,7 +79,23 @@ a:hover{color:#6B6265}
           </sc-for>
         </div>
       </div>
-      <div class="hero-img" style="width:100%;height:420px;align-self:center;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5 url('/lice-uvod.jpg') center/cover no-repeat"></div>
+      <div class="hero-img" style="position:relative;width:100%;height:420px;align-self:center;border-radius:8px;border:1px solid #D8C3C9;background:#EBE5E5;overflow:hidden">
+        <div class="hero-slider" style="position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth">
+          <sc-for list="{{ slides }}" as="sl" hint-placeholder-count="4">
+            <div style="flex:0 0 100%;width:100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start">
+              <img src="{{ sl.src }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px);transform:scale(1.2);display:block">
+              <img src="{{ sl.src }}" alt="{{ sl.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{ sl.fit }};object-position:{{ sl.pos }};display:block">
+            </div>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{ slidePrev }}" aria-label="Prethodna slika" style="position:absolute;top:50%;left:14px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid #D8C3C9;background:rgba(252,250,249,0.9);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="#231F20" stroke-width="1.4"></path></svg></button>
+        <button type="button" onClick="{{ slideNext }}" aria-label="Sledeća slika" style="position:absolute;top:50%;right:14px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid #D8C3C9;background:rgba(252,250,249,0.9);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#231F20" stroke-width="1.4"></path></svg></button>
+        <div style="position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px">
+          <sc-for list="{{ dots }}" as="dt" hint-placeholder-count="4">
+            <button type="button" onClick="{{ dt.go }}" aria-label="{{ dt.label }}" style="width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #FCFAF9;background:{{ dt.bg }};cursor:pointer"></button>
+          </sc-for>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -83,9 +104,10 @@ a:hover{color:#6B6265}
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:calc(clamp(24px,3vw,36px) - 56px)">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Cenovnik</h2>
       </div>
+      <div class="price-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:56px">
 
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
-        <div id="{{ g.id }}" style="display:flex;flex-wrap:wrap;gap:20px clamp(32px,5vw,64px);border-top:1px solid #D8C3C9;padding-top:28px">
+        <div id="{{ g.id }}" style="display:flex;flex-wrap:wrap;align-content:flex-start;gap:20px clamp(32px,5vw,64px);border-top:1px solid #D8C3C9;padding-top:28px">
           <div style="flex:1 1 100%;display:flex;flex-direction:column;gap:10px">
             <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">{{ g.title }}</h3>
             <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4245">{{ g.note }}</p>
@@ -107,6 +129,7 @@ a:hover{color:#6B6265}
           </div>
         </div>
       </sc-for>
+      </div>
     </div>
   </section>
 
@@ -197,15 +220,22 @@ a:hover{color:#6B6265}
 class Component extends DCLogic {
   state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, w: typeof window === 'undefined' ? 1200 : window.innerWidth };
   componentDidMount() {
+    this.slEl = document.querySelector('.hero-slider');
+    if (this.slEl) { this.onSl = () => { const i = Math.round(this.slEl.scrollLeft / Math.max(1, this.slEl.clientWidth)); if (i !== (this.state.slide || 0)) this.setState({ slide: i }); }; this.slEl.addEventListener('scroll', this.onSl, { passive: true }); }
     this.onResize = () => this.setState({ wide: window.innerWidth > 768, w: window.innerWidth });
     window.addEventListener('resize', this.onResize);
     this.onDoc = (e) => { if (this.state.menuOpen && !e.target.closest('nav')) this.setState({ menuOpen: false }); };
     document.addEventListener('click', this.onDoc);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onDoc); }
+  componentWillUnmount() { if (this.slEl && this.onSl) this.slEl.removeEventListener('scroll', this.onSl); window.removeEventListener('resize', this.onResize); document.removeEventListener('click', this.onDoc); }
+  goSlide(i) { const el = document.querySelector('.hero-slider'); if (!el) return; const n = el.children.length || 1; const k = (i + n) % n; el.scrollTo({ left: k * el.clientWidth, behavior: 'smooth' }); this.setState({ slide: k }); }
   renderVals() {
     const I = (name, desc, min, p) => ({ name, desc, min, p });
     return {
+      slides: [{ src: '/lice-uvod.jpg', alt: 'Tretman lica', pos: 'center', fit: 'cover' },{ src: '/lice-trepavice-siroka.jpg', alt: 'Lifting trepavica', pos: 'center 35%', fit: 'cover' },{ src: '/lice-obrve-siroka.jpg', alt: 'Oblikovane obrve', pos: 'center 30%', fit: 'cover' },{ src: '/lice-sminka.jpg', alt: 'Svečana šminka', pos: 'center 30%', fit: 'cover' }],
+      dots: [{ src: '/lice-uvod.jpg', alt: 'Tretman lica', pos: 'center' },{ src: '/lice-trepavice.jpg', alt: 'Lifting trepavica', pos: 'center 35%' },{ src: '/lice-obrve.jpg', alt: 'Oblikovane obrve', pos: 'center 35%' },{ src: '/lice-sminka.jpg', alt: 'Svečana šminka', pos: 'center 30%' }].map((x, i) => ({ label: 'Slika ' + (i + 1), bg: i === (this.state.slide || 0) ? '#FCFAF9' : 'rgba(252,250,249,0.45)', go: () => this.goSlide(i) })),
+      slidePrev: () => this.goSlide((this.state.slide || 0) - 1),
+      slideNext: () => this.goSlide((this.state.slide || 0) + 1),
       wide: this.state.wide,
       menuOpen: !!this.state.menuOpen,
       chevron: this.state.menuOpen ? 'rotate(180deg)' : 'none',
@@ -237,8 +267,8 @@ class Component extends DCLogic {
         { n: '3', title: 'Nega kod kuće', text: 'Kažemo ti šta da koristiš sledećih dana i posle koliko vremena je dobro da dođeš ponovo.' }
       ],
       works: [
-        { img: '/lice-trepavice.jpg', ph: '', cap: 'Lifting trepavica', cat: 'Trepavice' },
-        { img: '/lice-obrve.jpg', ph: '', cap: 'Prirodno oblikovane obrve', cat: 'Obrve' },
+        { img: '/lice-trepavice-siroka.jpg', ph: '', cap: 'Lifting trepavica', cat: 'Trepavice' },
+        { img: '/lice-obrve-siroka.jpg', ph: '', cap: 'Prirodno oblikovane obrve', cat: 'Obrve' },
         { img: '/lice-sminka.jpg', ph: '', cap: 'Svečana šminka u nude tonu', cat: 'Šminkanje' }
       ],
       notes: [
