@@ -26,7 +26,6 @@ a:hover{color:#6B6265}
 @media (min-width:1400px){.price-grid .price-cols{grid-template-columns:minmax(0,1fr) repeat(3,minmax(76px,136px)) !important;align-items:baseline !important}.price-grid .len-sub{display:inline !important;margin:0 0 0 6px !important}.price-grid .len-spacer{display:none !important}}
 @media (min-width:861px){.hero-sec{min-height:calc(100vh - 81px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
 @media (min-width:1101px){.hero-copy>p{text-wrap:balance;text-align:left !important;text-align-last:left !important;word-spacing:normal !important}}
-@media (min-width:861px){.hero-sec .hero-grid>.hero-copy{justify-content:space-between !important}}
 </style>
 </helmet>
 
@@ -63,7 +62,7 @@ a:hover{color:#6B6265}
 
   <section class="hero-sec" style="padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(32px,4vw,48px)">
     <div class="hero-grid" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
-      <div class="hero-copy" style="display:flex;flex-direction:column;gap:28px">
+      <div class="hero-copy" style="display:flex;flex-direction:column;gap:20px">
         <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#6B6265">
           <a href="/#usluge" style="color:#6B6265;white-space:nowrap">Usluge i cene</a>
           <span>/</span>
@@ -71,9 +70,11 @@ a:hover{color:#6B6265}
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
           <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em">Kosa</h1>
-          <a href="zakazivanje.html?usluga=kosa" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
-        <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:440px;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em">Šišamo, farbamo i radimo svečane frizure. Cena zavisi od dužine kose, pa je za svaku uslugu vidiš za kratku, srednju i dugu.</p>
+        <div class="hero-desc-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
+          <p style="margin:0;flex:1 1 0;min-width:260px;font-size:17px;line-height:1.6;color:#4A4245;text-wrap:pretty;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.04em">Šišamo, farbamo i radimo svečane frizure. Cena zavisi od dužine kose, pa je za svaku uslugu vidiš za kratku, srednju i dugu.</p>
+          <a href="zakazivanje.html?usluga=kosa" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+        </div>
         <div style="display:flex;flex-direction:column;max-width:440px;border-top:1px solid #D8C3C9">
           <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
             <a href="#{{ g.id }}" style="font-size:15px;padding:12px 4px;border-bottom:1px solid #EADBE0;display:flex;justify-content:space-between;align-items:center;gap:16px" style-hover="background:#FBEAEE"><span style="white-space:nowrap">{{ g.title }}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
@@ -167,6 +168,7 @@ a:hover{color:#6B6265}
     <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Kose iz salona</h2>
+        <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="font:inherit;font-size:15px;font-weight:500;color:#231F20;background:none;border:1px solid #D8C3C9;border-radius:8px;padding:12px 22px;cursor:pointer">{{ moreLabel }}</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
@@ -252,6 +254,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       workCols: this.state.w >= 560 ? 3 : 2,
+      moreOpen: !!this.state.more,
+      moreLabel: this.state.more ? 'Prikaži manje' : 'Pogledaj još',
+      toggleMore: () => this.setState(s => ({ more: !s.more })),
       groups: [
         { id: 'sisanje', title: 'Šišanje i feniranje', note: 'Svako šišanje počinje pranjem i završava se feniranjem.', items: [
           L('Žensko šišanje', 'Pranje, šišanje i feniranje'),
@@ -285,11 +290,11 @@ class Component extends DCLogic {
         { n: '2', title: 'Test na alergiju', text: 'Ako se farbaš prvi put, stavimo malo boje iza uha 48 sati pre termina. Traje pet minuta.' },
         { n: '3', title: 'Farbanje', text: 'Na dan termina mešamo boju za tvoju kosu. Posle ti kažemo kojim šamponom da je pereš da duže traje.' }
       ],
-      works: [
+      works: (x => this.state.more ? x.concat([{ img: '/feniranje.jpg', pos: 'center', cap: 'Feniranje na okruglu četku', cat: 'Feniranje' }, { img: '/kosa-farbanje.jpg', pos: 'center', cap: 'Pramenovi folijom', cat: 'Farbanje' }, { img: '/kosa-nega.jpg', pos: 'center', cap: 'Sjaj posle keratinskog tretmana', cat: 'Nega kose' }]) : x)([
         { ph: 'BALAYAGE, POGLED S LEĐA', img: '/balayage.jpg', pos: 'center', cap: 'Medeni balayage', cat: 'Pramenovi' },
         { ph: 'SVEČANA PUNĐA, PROFIL', img: '/pundja.jpg', pos: 'center', cap: 'Niska punđa za venčanje', cat: 'Svečane' },
         { ph: 'ŠIŠANJE, PRE I POSLE', img: '/bob.jpg', pos: 'center 80%', cap: 'Bob do brade', cat: 'Šišanje' }
-      ],
+      ]),
       notes: [
         { title: 'Ponesi sliku', text: 'Slika frizure ili nijanse koju želiš kaže više od opisa. Može i slika onoga što ne želiš.' },
         { title: 'Reci nam ako si farbala kod kuće', text: 'Kana i boje iz drogerije menjaju rezultat. Treba da znamo pre nego što počnemo.' },

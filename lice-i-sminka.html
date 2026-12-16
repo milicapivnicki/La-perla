@@ -70,9 +70,11 @@ a:hover{color:#6B6265}
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
           <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em;white-space:nowrap">Lice i šminka</h1>
-          <a href="zakazivanje.html?usluga=lice" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
-        <p class="fill" style="margin:0;font-size:17px;line-height:1.6;color:#4A4245;max-width:440px;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em">Nega lica, trepavice, obrve i šminkanje. Za tretmane lica koristimo profesionalnu Mesmerie kozmetiku.</p>
+        <div class="hero-desc-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
+          <p style="margin:0;flex:1 1 0;min-width:260px;font-size:17px;line-height:1.6;color:#4A4245;text-wrap:balance">Nega lica, trepavice, obrve i šminkanje. Za tretmane lica koristimo profesionalnu Mesmerie kozmetiku.</p>
+          <a href="zakazivanje.html?usluga=lice" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+        </div>
         <div class="fill" style="display:flex;flex-direction:column;max-width:440px;border-top:1px solid #D8C3C9">
           <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
             <a href="#{{ g.id }}" style="font-size:15px;padding:12px 4px;border-bottom:1px solid #EADBE0;display:flex;justify-content:space-between;align-items:center;gap:16px" style-hover="background:#FBEAEE"><span style="white-space:nowrap">{{ g.title }}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
@@ -155,6 +157,7 @@ a:hover{color:#6B6265}
     <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Iz salona</h2>
+        <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="font:inherit;font-size:15px;font-weight:500;color:#231F20;background:none;border:1px solid #D8C3C9;border-radius:8px;padding:12px 22px;cursor:pointer">{{ moreLabel }}</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
@@ -243,6 +246,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       workCols: this.state.w >= 560 ? 3 : 2,
+      moreOpen: !!this.state.more,
+      moreLabel: this.state.more ? 'Prikaži manje' : 'Pogledaj još',
+      toggleMore: () => this.setState(s => ({ more: !s.more })),
       groups: [
         { id: 'nega-lica', title: 'Nega lica', note: 'Za tretmane lica koristimo profesionalnu Mesmerie kozmetiku. Pre prvog tretmana pogledamo kožu i zajedno biramo tretman.', items: [
           I('Osnovna nega lica', 'Čišćenje špatulom, piling, maska prema tipu kože, hidratacija i masaža lica', 60, '3.000'),
@@ -267,11 +273,11 @@ class Component extends DCLogic {
         { n: '2', title: 'Tretman', text: 'Čišćenje, piling, maska prema tipu kože i masaža lica. Probiotic i Oxyfy radimo aparatom, uz Mesmerie kozmetiku.' },
         { n: '3', title: 'Nega kod kuće', text: 'Kažemo ti šta da koristiš sledećih dana i posle koliko vremena je dobro da dođeš ponovo.' }
       ],
-      works: [
+      works: (x => this.state.more ? x.concat([{ img: '/lice-uvod.jpg', ph: '', cap: 'Tretman lica', cat: 'Nega lica' }, { img: '/lice-nadogradnja.jpg', ph: '', cap: 'Nadogradnja trepavica', cat: 'Trepavice' }, { img: '/lice-dnevna-sminka.jpg', ph: '', cap: 'Dnevna šminka', cat: 'Šminkanje' }]) : x)([
         { img: '/lice-trepavice-siroka.jpg', ph: '', cap: 'Lifting trepavica', cat: 'Trepavice' },
         { img: '/lice-obrve-siroka.jpg', ph: '', cap: 'Prirodno oblikovane obrve', cat: 'Obrve' },
         { img: '/lice-sminka.jpg', ph: '', cap: 'Svečana šminka u nude tonu', cat: 'Šminkanje' }
-      ],
+      ]),
       notes: [
         { title: 'Dođi bez šminke', text: 'Za tretman lica nije obavezno, ali tako dobijemo više vremena za samu negu.' },
         { title: 'Ne čupaj obrve pre termina', text: 'Pusti ih da rastu bar dve nedelje, da imamo od čega da oblikujemo.' },

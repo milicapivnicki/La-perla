@@ -71,9 +71,11 @@ a:hover{color:#6B6265}
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
           <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em">Manikir i pedikir</h1>
-          <a href="zakazivanje.html?usluga=nokti" style="background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
-        <p class="fill" style="margin:0;font-size:17px;line-height:1.55;color:#4A4245;max-width:440px;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em">Radimo nokte na rukama i na nogama, od klasičnog manikira do nadogradnje, i pedikir sa negom stopala. Svaki termin počinje time što pogledamo kakvi su ti nokti sada.</p>
+        <div class="hero-desc-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
+          <p style="margin:0;flex:1 1 0;min-width:260px;font-size:17px;line-height:1.6;color:#4A4245;text-wrap:balance">Radimo nokte na rukama i na nogama, od klasičnog manikira do nadogradnje, i pedikir sa negom stopala. Svaki termin počinje time što pogledamo kakvi su ti nokti sada.</p>
+          <a href="zakazivanje.html?usluga=nokti" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+        </div>
         <div class="fill" style="flex:1 1 auto;display:flex;flex-direction:column;max-width:440px;border-top:1px solid #D8C3C9">
           <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
             <a href="#{{ g.id }}" style="flex:1 1 auto;font-size:15px;padding:10px 4px;border-bottom:1px solid #EADBE0;display:flex;justify-content:space-between;align-items:center;gap:16px" style-hover="background:#FBEAEE"><span style="white-space:nowrap">{{ g.title }}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="#C98497" stroke-width="1.4"></path></svg></a>
@@ -153,6 +155,7 @@ a:hover{color:#6B6265}
     <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Nokti iz salona</h2>
+        <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="font:inherit;font-size:15px;font-weight:500;color:#231F20;background:none;border:1px solid #D8C3C9;border-radius:8px;padding:12px 22px;cursor:pointer">{{ moreLabel }}</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
@@ -241,6 +244,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       workCols: this.state.w >= 560 ? 3 : 2,
+      moreOpen: !!this.state.more,
+      moreLabel: this.state.more ? 'Prikaži manje' : 'Pogledaj još',
+      toggleMore: () => this.setState(s => ({ more: !s.more })),
       groups: [
         { id: 'manikir', title: 'Manikir', note: 'Sređivanje zanoktica, oblikovanje i nega. Za one koje vole svoje nokte bez boje ili sa običnim lakom.', items: [
           I('Klasičan manikir', 'Zanoktice, oblik i krema za ruke', 40, '1.200'),
@@ -281,14 +287,14 @@ class Component extends DCLogic {
         { n: '2', title: 'Ne turpijamo tvoj nokat', text: 'Površinu samo lagano matiramo. Ako ti posle gela nokat postane mekan, znači da je skinuto previše.' },
         { n: '3', title: 'Ulje za kod kuće', text: 'Kažemo ti koje ulje da staviš na zanoktice i koliko često. Između dva termina to radi više od bilo kog tretmana.' }
       ],
-      works: [
+      works: (x => this.state.more ? x.concat([{ img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }]) : x)([
         { img: '/manikir.jpg', ph: '', pos: 'center', cap: 'Francuski u roze tonu', cat: 'Gel lak' },
         { img: '/manikir-plava-2.jpg', ph: '', pos: 'center top', cap: 'Kobalt plava sa srebrnim linijama i hromom', cat: 'Nail art' },
         { img: '/manikir-crvena.jpg', ph: '', pos: 'center', cap: 'Tamnocrvena sa zlatnom linijom', cat: 'Gel lak' },
         { img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' },
         { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' },
         { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }
-      ],
+      ]),
       notes: [
         { title: 'Ne seci zanoktice pre termina', text: 'Pusti nokte i zanoktice kakvi jesu. Lakše ih sredimo i oblikujemo kad ih pre toga niko nije dirao.' },
         { title: 'Javi nam ako te nešto boli', text: 'Za urastao nokat, žulj ili ispucale pete reci pri zakazivanju. Za negu stopala ostavljamo više vremena.' },
