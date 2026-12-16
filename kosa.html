@@ -129,7 +129,7 @@ a:hover{color:#6B6265}
                   <span style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} · {{ it.min }} min</span>
                 </div>
                 <sc-if value="{{ it.flat }}" hint-placeholder-val="{{ false }}">
-                  <span style="grid-column:2/-1;text-align:right;font-size:15px">{{ it.p }} din</span>
+                  <span style="grid-column:2/-1;text-align:{{ it.align }};font-size:15px">{{ it.pTxt }}</span>
                 </sc-if>
                 <sc-if value="{{ it.byLength }}" hint-placeholder-val="{{ true }}">
                   <span style="text-align:center;font-size:15px">{{ it.k }}</span>
@@ -227,6 +227,7 @@ a:hover{color:#6B6265}
 class Component extends DCLogic {
   state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, w: typeof window === 'undefined' ? 1200 : window.innerWidth };
   componentDidMount() {
+    if (typeof window !== 'undefined' && window.location.hash) { const goHash = () => { try { const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if (el) { const hd = document.querySelector('header'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0)); } } catch (e) {} }; setTimeout(goHash, 60); setTimeout(goHash, 600); }
     this.slEl = document.querySelector('.hero-slider');
     if (this.slEl) { this.onSl = () => { const i = Math.round(this.slEl.scrollLeft / Math.max(1, this.slEl.clientWidth)); if (i !== (this.state.slide || 0)) this.setState({ slide: i }); }; this.slEl.addEventListener('scroll', this.onSl, { passive: true }); }
     this.onResize = () => this.setState({ wide: window.innerWidth > 768, w: window.innerWidth });
@@ -278,7 +279,7 @@ class Component extends DCLogic {
           L('Keratinski tretman', 'Ispravlja i smanjuje kovrdžanje do 3 meseca'),
           L('Maska i masaža glave', 'Uz pranje, pre šišanja ili feniranja')
         ]}
-      ].map(g => Object.assign({}, g, { hasLen: g.items.some(x => x.byLength), noLen: !g.items.some(x => x.byLength) })),
+      ].map(g => { const hasLen = g.items.some(x => x.byLength); return Object.assign({}, g, { hasLen, noLen: !hasLen, items: g.items.map(x => Object.assign({}, x, { align: hasLen ? 'center' : 'right', pTxt: hasLen ? x.p : x.p + ' din' })) }); }),
       steps: [
         { n: '1', title: 'Konsultacija', text: 'Doneseš sliku. Pogledamo kosu na dnevnom svetlu i kažemo ti koliko dolazaka treba do te nijanse.' },
         { n: '2', title: 'Test na alergiju', text: 'Ako se farbaš prvi put, stavimo malo boje iza uha 48 sati pre termina. Traje pet minuta.' },
