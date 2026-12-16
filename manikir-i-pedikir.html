@@ -234,7 +234,7 @@ class Component extends DCLogic {
   renderVals() {
     const I = (name, desc, min, p) => ({ name, desc, min, p });
     return {
-      slides: [{ src: '/manikir-uvod.jpg', alt: 'Manikir u salonu', pos: 'center 30%' },{ src: '/manikir-plava-2.jpg', alt: 'Kobalt plavi nail art', pos: 'center top' },{ src: '/manikir-crvena.jpg', alt: 'Tamnocrveni gel lak', pos: 'center' },{ src: '/pedikir-spa.jpg', alt: 'Spa pedikir', pos: 'center' }],
+      slides: [{ src: '/manikir-uvod.jpg', alt: 'Manikir u salonu', pos: 'center 30%' },{ src: '/manikir-plava-siroka.jpg', alt: 'Kobalt plavi nail art', pos: 'center' },{ src: '/manikir-crvena-siroka.jpg', alt: 'Tamnocrveni gel lak', pos: 'center' },{ src: '/pedikir-spa.jpg', alt: 'Spa pedikir', pos: 'center' }],
       dots: [{ src: '/manikir-uvod.jpg', alt: 'Manikir u salonu', pos: 'center 30%' },{ src: '/manikir-plava-2.jpg', alt: 'Kobalt plavi nail art', pos: 'center' },{ src: '/manikir-crvena.jpg', alt: 'Tamnocrveni gel lak', pos: 'center' },{ src: '/pedikir-spa.jpg', alt: 'Spa pedikir', pos: 'center' }].map((x, i) => ({ label: 'Slika ' + (i + 1), bg: i === (this.state.slide || 0) ? '#FCFAF9' : 'rgba(252,250,249,0.45)', go: () => this.goSlide(i) })),
       slidePrev: () => this.goSlide((this.state.slide || 0) - 1),
       slideNext: () => this.goSlide((this.state.slide || 0) + 1),
@@ -287,13 +287,10 @@ class Component extends DCLogic {
         { n: '2', title: 'Ne turpijamo tvoj nokat', text: 'Površinu samo lagano matiramo. Ako ti posle gela nokat postane mekan, znači da je skinuto previše.' },
         { n: '3', title: 'Ulje za kod kuće', text: 'Kažemo ti koje ulje da staviš na zanoktice i koliko često. Između dva termina to radi više od bilo kog tretmana.' }
       ],
-      works: (x => this.state.more ? x.concat([{ img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }]) : x)([
+      works: (x => this.state.more ? x.concat([{ img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' }, { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' }, { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }, { img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }]) : x)([
         { img: '/manikir.jpg', ph: '', pos: 'center', cap: 'Francuski u roze tonu', cat: 'Gel lak' },
         { img: '/manikir-plava-2.jpg', ph: '', pos: 'center top', cap: 'Kobalt plava sa srebrnim linijama i hromom', cat: 'Nail art' },
-        { img: '/manikir-crvena.jpg', ph: '', pos: 'center', cap: 'Tamnocrvena sa zlatnom linijom', cat: 'Gel lak' },
-        { img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' },
-        { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' },
-        { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }
+        { img: '/manikir-crvena-siroka.jpg', ph: '', pos: 'center', cap: 'Tamnocrveni gel lak', cat: 'Gel lak' }
       ]),
       notes: [
         { title: 'Ne seci zanoktice pre termina', text: 'Pusti nokte i zanoktice kakvi jesu. Lakše ih sredimo i oblikujemo kad ih pre toga niko nije dirao.' },
