@@ -26,6 +26,12 @@ a:hover{color:#6B6265}
 @media (min-width:1400px){.price-grid .price-cols{grid-template-columns:minmax(0,1fr) repeat(3,minmax(76px,136px)) !important;align-items:baseline !important}.price-grid .len-sub{display:inline !important;margin:0 0 0 6px !important}.price-grid .len-spacer{display:none !important}}
 @media (min-width:861px){.hero-sec{min-height:calc(100vh - 81px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
 @media (min-width:1101px){.hero-copy>p{text-wrap:balance;text-align:left !important;text-align-last:left !important;word-spacing:normal !important}}
+@media (min-width:601px){.hero-desc-row>p{text-align:justify !important;text-align-last:left !important;text-wrap:pretty !important;hyphens:none;word-spacing:-0.04em}}
+@media (max-width:600px){.price-grid{gap:28px !important}.price-cols{grid-template-columns:minmax(0,1fr) auto !important}.price-head.len-true{display:none !important}.pnd{display:block !important}.pn{margin-right:8px}.len-v{display:none}.len-m{display:grid !important;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;margin-top:12px;font-size:15px}.lm-sub{color:#6B6265;font-size:14px;margin-left:4px}.lm-p{text-align:right}.flat-center{grid-column:1/-1 !important;display:flex;justify-content:space-between;margin-top:12px}.flat-center::before{content:'Sve dužine';color:#231F20}}
+@media (max-width:600px){.step{display:grid !important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:baseline}.step>p{grid-column:1/-1}}
+@media (max-width:600px){.btn-m{display:inline-block !important}.btn-d{display:none !important}.btn-m{margin-left:auto}}
+@media (max-width:600px){.hero-desc-row>p{letter-spacing:0.03em !important}}
+@media (max-width:600px){a.btn-m.btn-m{display:none !important}.btn-b{display:block !important}}
 </style>
 </helmet>
 
@@ -70,10 +76,11 @@ a:hover{color:#6B6265}
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
           <h1 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em">Kosa</h1>
+          <a class="btn-m" href="zakazivanje.html?usluga=kosa" style="display:none;flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:15px;padding:12px 16px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
         <div class="hero-desc-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
           <p style="margin:0;flex:1 1 0;min-width:260px;font-size:17px;line-height:1.6;color:#4A4245;text-wrap:pretty;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.04em">Šišamo, farbamo i radimo svečane frizure. Cena zavisi od dužine kose, pa je za svaku uslugu vidiš za kratku, srednju i dugu.</p>
-          <a href="zakazivanje.html?usluga=kosa" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+          <a class="btn-d" href="zakazivanje.html?usluga=kosa" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
         <div style="display:flex;flex-direction:column;max-width:440px;border-top:1px solid #D8C3C9">
           <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
@@ -95,6 +102,7 @@ a:hover{color:#6B6265}
           </sc-for>
         </div>
       </div>
+        <a class="btn-b" href="zakazivanje.html?usluga=kosa" style="display:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;text-align:center;white-space:nowrap">Zakaži svoj termin</a>
     </div>
   </section>
 
@@ -112,7 +120,7 @@ a:hover{color:#6B6265}
             <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4245">{{ g.note }}</p>
           </div>
           <div style="flex:1 1 100%;min-width:0;display:flex;flex-direction:column">
-            <div class="price-cols" style="display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(76px,96px));gap:12px;padding-bottom:10px;border-bottom:1px solid #EADBE0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6265;align-items:start">
+            <div class="price-cols price-head len-{{ g.hasLen }}" style="display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(76px,96px));gap:12px;padding-bottom:10px;border-bottom:1px solid #EADBE0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6265;align-items:start">
               <span style="align-self:end">Usluga</span>
               <sc-if value="{{ g.hasLen }}" hint-placeholder-val="{{ true }}">
               <span style="text-align:center">Kratka<span class="len-sub" style="display:block;margin-top:4px;font-size:12px;letter-spacing:0;text-transform:none;color:#6B6265;white-space:nowrap">do brade</span></span>
@@ -125,17 +133,22 @@ a:hover{color:#6B6265}
             </div>
             <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
               <div class="price-cols" style="display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(76px,96px));gap:12px;padding:16px 0;border-bottom:1px solid #EADBE0;align-items:baseline">
-                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
-                  <span style="font-size:16px;font-weight:500">{{ it.name }}</span>
-                  <span style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} · {{ it.min }} min</span>
+                <div class="pnd" style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span class="pn" style="font-size:16px;font-weight:500">{{ it.name }}</span>
+                  <span class="pd" style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} <span style="white-space:nowrap">· {{ it.min }} min</span></span>
                 </div>
                 <sc-if value="{{ it.flat }}" hint-placeholder-val="{{ false }}">
-                  <span style="grid-column:2/-1;text-align:{{ it.align }};font-size:15px">{{ it.pTxt }}</span>
+                  <span class="flat-p flat-{{ it.align }}" style="grid-column:2/-1;text-align:{{ it.align }};font-size:15px">{{ it.pTxt }}</span>
                 </sc-if>
                 <sc-if value="{{ it.byLength }}" hint-placeholder-val="{{ true }}">
-                  <span style="text-align:center;font-size:15px">{{ it.k }}</span>
-                  <span style="text-align:center;font-size:15px">{{ it.s }}</span>
-                  <span style="text-align:center;font-size:15px">{{ it.d }}</span>
+                  <span class="len-v" style="text-align:center;font-size:15px">{{ it.k }}</span>
+                  <span class="len-v" style="text-align:center;font-size:15px">{{ it.s }}</span>
+                  <span class="len-v" style="text-align:center;font-size:15px">{{ it.d }}</span>
+                  <div class="len-m" style="display:none">
+                    <span>Kratka <span class="lm-sub">do brade</span></span><span class="lm-p">{{ it.k }}</span>
+                    <span>Srednja <span class="lm-sub">do ramena</span></span><span class="lm-p">{{ it.s }}</span>
+                    <span>Duga <span class="lm-sub">ispod ramena</span></span><span class="lm-p">{{ it.d }}</span>
+                  </div>
                 </sc-if>
               </div>
             </sc-for>
@@ -154,7 +167,7 @@ a:hover{color:#6B6265}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 40px;border-top:1px solid #D9A3B2">
         <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
-          <div style="padding-top:24px;display:flex;flex-direction:column;gap:12px">
+          <div class="step" style="padding-top:24px;display:flex;flex-direction:column;gap:12px">
             <span style="font-family:'Marcellus',serif;font-size:32px;line-height:1;color:#D68CA1">{{ st.n }}</span>
             <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:21px;line-height:1.2">{{ st.title }}</h3>
             <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.1em;letter-spacing:-0.004em">{{ st.text }}</p>
@@ -290,7 +303,7 @@ class Component extends DCLogic {
         { n: '2', title: 'Test na alergiju', text: 'Ako se farbaš prvi put, stavimo malo boje iza uha 48 sati pre termina. Traje pet minuta.' },
         { n: '3', title: 'Farbanje', text: 'Na dan termina mešamo boju za tvoju kosu. Posle ti kažemo kojim šamponom da je pereš da duže traje.' }
       ],
-      works: (x => this.state.more ? x.concat([{ img: '/feniranje.jpg', pos: 'center', cap: 'Feniranje na okruglu četku', cat: 'Feniranje' }, { img: '/kosa-farbanje.jpg', pos: 'center', cap: 'Pramenovi folijom', cat: 'Farbanje' }, { img: '/kosa-nega.jpg', pos: 'center', cap: 'Sjaj posle keratinskog tretmana', cat: 'Nega kose' }]) : x)([
+      works: (x => this.state.more ? x.concat([{ img: '/feniranje.jpg', pos: 'center', cap: 'Feniranje na okruglu četku', cat: 'Feniranje' }, { img: '/kosa-farbanje.jpg', pos: 'center', cap: 'Pramenovi folijom', cat: 'Farbanje' }, { img: '/kosa-nega.jpg', pos: 'center', cap: 'Sjaj posle keratinskog tretmana', cat: 'Nega kose' }]) : (this.state.w < 560 ? x.concat([{ img: '/feniranje.jpg', pos: 'center', cap: 'Feniranje na okruglu četku', cat: 'Feniranje' }, { img: '/kosa-farbanje.jpg', pos: 'center', cap: 'Pramenovi folijom', cat: 'Farbanje' }, { img: '/kosa-nega.jpg', pos: 'center', cap: 'Sjaj posle keratinskog tretmana', cat: 'Nega kose' }].slice(0, 1)) : x))([
         { ph: 'BALAYAGE, POGLED S LEĐA', img: '/balayage.jpg', pos: 'center', cap: 'Medeni balayage', cat: 'Pramenovi' },
         { ph: 'SVEČANA PUNĐA, PROFIL', img: '/pundja.jpg', pos: 'center', cap: 'Niska punđa za venčanje', cat: 'Svečane' },
         { ph: 'ŠIŠANJE, PRE I POSLE', img: '/bob.jpg', pos: 'center 80%', cap: 'Bob do brade', cat: 'Šišanje' }

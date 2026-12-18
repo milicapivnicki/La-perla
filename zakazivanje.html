@@ -20,6 +20,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 html,body{margin:0;padding:0;background:#FCFAF9;color:#231F20;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#231F20;text-decoration:none}
 a:hover{color:#6B6265}
+@media (max-width:768px){.ask-d{display:none !important}.ask-m{display:flex !important}}
+@media (max-width:600px){.hvala-ov{padding:0 !important;align-items:flex-start !important;background:#FCFAF9 !important}.hvala-box{max-width:none !important;min-height:100%;border:0 !important;border-radius:0 !important;padding:32px 24px 40px !important;gap:16px !important}.hvala-box p{font-size:16px !important}}
 </style>
 </helmet>
 
@@ -72,7 +74,7 @@ a:hover{color:#6B6265}
       <sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px clamp(32px,5vw,64px);align-items:start;border-top:1px solid #D8C3C9;padding-top:32px">
 
-          <div style="display:flex;flex-direction:column;gap:28px">
+          <div id="korak-usluga" style="display:flex;flex-direction:column;gap:28px">
             <div style="display:flex;flex-direction:column;gap:14px">
               <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">1. Šta radimo?</h2>
               <div style="display:flex;flex-direction:column;gap:10px">
@@ -83,7 +85,7 @@ a:hover{color:#6B6265}
             </div>
 
             <sc-if value="{{ hasCat }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-direction:column;gap:10px">
+              <div id="korak-tretman" style="display:flex;flex-direction:column;gap:10px">
                 <span id="tretman-label" style="font-size:15px;font-weight:500">Izaberi tretman</span>
                 <button type="button" onClick="{{ toggleDrop }}" aria-expanded="{{ dropOpen }}" aria-labelledby="tretman-label" style="font:inherit;font-size:16px;text-align:left;cursor:pointer;color:#231F20;padding:14px 16px;border:1px solid #D8C3C9;border-radius:8px;background:#FCFAF9;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="{{ dropTxt }}">{{ dropLabel }}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="transform:{{ dropChevron }};transition:transform .2s;flex:none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="#C98497" stroke-width="1.4"></path></svg></button>
                 <sc-if value="{{ dropOpen }}" hint-placeholder-val="{{ false }}">
@@ -102,7 +104,7 @@ a:hover{color:#6B6265}
             </sc-if>
 
             <sc-if value="{{ askMore }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:8px;background:#FBEAEE;border:1px solid #F6CAD5">
+              <div class="ask-d" style="display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:8px;background:#FBEAEE;border:1px solid #F6CAD5">
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">Izabrala si</span>
                   <span style="font-size:17px;font-weight:500">{{ current.service }}</span>
@@ -132,7 +134,7 @@ a:hover{color:#6B6265}
             </sc-if>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:24px;{{ rightDim }}">
+          <div id="korak-dan" style="display:flex;flex-direction:column;gap:24px;{{ rightDim }}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
               <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">2. Dan i sat</h2>
               <div style="display:flex;align-items:center;gap:6px">
@@ -162,12 +164,27 @@ a:hover{color:#6B6265}
             </div>
 
             <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #D8C3C9;padding-top:20px">
+              <div id="korak-sat" style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #D8C3C9;padding-top:20px">
                 <span style="font-size:16px;font-weight:500">{{ dateLabel }}</span>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px">
                   <sc-for list="{{ slots }}" as="s" hint-placeholder-count="12">
                     <button type="button" onClick="{{ s.pick }}" disabled="{{ s.disabled }}" aria-label="{{ s.aria }}" style="font:inherit;font-size:15px;padding:11px 0;border-radius:8px;{{ s.style }}">{{ s.t }}</button>
                   </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ askMore }}" hint-placeholder-val="{{ false }}">
+              <div class="ask-m" style="display:none;flex-direction:column;gap:16px;padding:24px;border-radius:8px;background:#FBEAEE;border:1px solid #F6CAD5">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6265">Izabrala si</span>
+                  <span style="font-size:17px;font-weight:500">{{ current.service }}</span>
+                  <span style="font-size:15px;color:#4A4245">{{ current.when }}</span>
+                </div>
+                <p style="margin:0;font-family:'Marcellus',serif;font-size:21px;line-height:1.25">Da li želiš još nešto?</p>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <button type="button" onClick="{{ addMore }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#231F20;padding:12px 20px;border-radius:8px;background:#FCFAF9;border:1px solid #D9A3B2">Da, dodaj još jednu uslugu</button>
+                  <button type="button" onClick="{{ goDetails }}" style="font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#FCFAF9;padding:12px 20px;border-radius:8px;background:#231F20;border:1px solid #231F20">Ne, idem dalje</button>
                 </div>
               </div>
             </sc-if>
@@ -224,8 +241,8 @@ a:hover{color:#6B6265}
   </section>
 
   <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-labelledby="hvala" style="position:fixed;inset:0;z-index:50;background:rgba(35,31,32,0.45);display:flex;align-items:center;justify-content:center;padding:24px">
-      <div style="width:100%;max-width:520px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:clamp(28px,5vw,44px);display:flex;flex-direction:column;gap:20px">
+    <div class="hvala-ov" role="dialog" aria-modal="true" aria-labelledby="hvala" style="position:fixed;inset:0;z-index:50;background:rgba(35,31,32,0.45);display:flex;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto">
+      <div id="hvala-box" class="hvala-box" style="margin:auto 0;width:100%;max-width:520px;background:#FCFAF9;border:1px solid #D8C3C9;border-radius:8px;padding:clamp(28px,5vw,44px);display:flex;flex-direction:column;gap:20px">
         <img src="/la-perla-cvet.png" alt="" style="height:36px;width:auto;align-self:flex-start">
         <h2 id="hvala" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15">Hvala na poverenju.</h2>
         <sc-if value="{{ hasMejl }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Uskoro će ti stići mejl sa potvrdom termina na {{ f.mejl }}.</p></sc-if>
@@ -292,6 +309,7 @@ class Component extends DCLogic {
         { label: 'Epilacija', list: [L('Epilacija', 30, '1.500', 1)] } ] }
     };
   }
+  go(id, onlyMobile) { if (typeof window === 'undefined') return; if (onlyMobile && window.innerWidth > 768) return; setTimeout(() => { try { const el = id === 'top' ? document.body.firstElementChild || document.body : (id.charAt(0) === '.' ? document.querySelector(id) : document.getElementById(id)); if (!el || !el.getClientRects().length) return; const hd = document.querySelector('header'); el.style.scrollMarginTop = (id === 'top' || id === 'hvala-box' ? 0 : (hd ? hd.offsetHeight : 0) + 16) + 'px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80); }
   find(cat, name) { const D = this.data()[cat]; for (const g of D.groups) { const it = g.list.find(x => x.name === name); if (it) return it; } return null; }
   key(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003; return h; }
@@ -332,14 +350,14 @@ class Component extends DCLogic {
       let style = 'background:#EBE5E5;border:1px solid #EBE5E5;color:#8A8285;cursor:not-allowed';
       if (open) style = 'background:#F6CAD5;border:1px solid #F6CAD5;color:#231F20;cursor:pointer';
       if (open && sel) style = 'background:#D68CA1;border:1px solid #C47790;color:#231F20;font-weight:500;cursor:pointer';
-      days.push({ label: String(n), disabled: !open || !ready, aria: this.fmt(d) + (open ? ', slobodno' : ', zauzeto'), style, pick: () => this.setState({ date: d, time: null }) });
+      days.push({ label: String(n), disabled: !open || !ready, aria: this.fmt(d) + (open ? ', slobodno' : ', zauzeto'), style, pick: () => { this.setState({ date: d, time: null }); this.go('korak-sat', true); } });
     }
     const slots = s.date ? this.slotTimes(s.date).map(t => {
       const free = this.slotFree(s.date, t); const sel = s.time === t;
       let style = 'background:#EBE5E5;border:1px solid #EBE5E5;color:#8A8285;cursor:not-allowed;text-decoration:line-through';
       if (free) style = 'background:#F6CAD5;border:1px solid #F6CAD5;color:#231F20;cursor:pointer';
       if (free && sel) style = 'background:#D68CA1;border:1px solid #C47790;color:#231F20;font-weight:500;cursor:pointer';
-      return { t, disabled: !free, aria: t + (free ? ', slobodno' : ', zauzeto'), style, pick: () => this.setState({ time: t }) };
+      return { t, disabled: !free, aria: t + (free ? ', slobodno' : ', zauzeto'), style, pick: () => { this.setState({ time: t }); this.go('.ask-m', true); } };
     }) : [];
     const cartRows = s.cart.map((c, i) => ({ service: c.service, when: this.fmt(c.date) + ' u ' + c.time, seeYou: 'u ' + this.fmt(c.date, true) + ' u ' + c.time, price: c.price, min: c.min, remove: () => this.setState(st => ({ cart: st.cart.filter((_, j) => j !== i) })) }));
     const stepIdx = s.step === 'pick' ? 0 : 1;
@@ -359,18 +377,18 @@ class Component extends DCLogic {
       isPick: s.step === 'pick', isDetails: s.step === 'details' || s.step === 'done', isDone: s.step === 'done',
       cats: ['kosa', 'telo', 'lice', 'nokti'].map(k => ({ title: D[k].title, sub: D[k].sub, on: s.cat === k,
         style: s.cat === k ? 'background:#FBEAEE;border:1px solid #D68CA1' : 'background:#FCFAF9;border:1px solid #D8C3C9',
-        pick: () => this.setState({ cat: k, service: '', date: null, time: null, dropOpen: true }) })),
+        pick: () => { this.setState({ cat: k, service: '', date: null, time: null, dropOpen: true }); this.go('korak-tretman', true); } })),
       hasCat: !!s.cat,
       dropOpen: !!s.dropOpen, dropChevron: s.dropOpen ? 'rotate(180deg)' : 'none',
       dropLabel: s.service || 'Izaberi iz liste', dropTxt: s.service ? '' : 'color:#6B6265',
       toggleDrop: () => this.setState(st => ({ dropOpen: !st.dropOpen })),
       serviceGroups: s.cat ? D[s.cat].groups.map(g => ({ label: g.label, items: g.list.map(o => ({ name: o.name, meta: o.min + ' min · ' + o.price, on: s.service === o.name,
         style: s.service === o.name ? 'background:#FBEAEE;font-weight:500' : 'background:none',
-        pick: () => this.setState({ service: o.name, date: null, time: null, dropOpen: false }) })) })) : [],
+        pick: () => { this.setState({ service: o.name, date: null, time: null, dropOpen: false }); this.go('korak-dan', true); } })) })) : [],
       askMore, current: cur,
-      addMore: () => this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, dropOpen: false })),
-      goDetails: () => this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, step: 'details' })),
-      goDetailsCart: () => this.setState({ cat: null, service: '', date: null, time: null, step: 'details' }),
+      addMore: () => { this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, dropOpen: false })); this.go('korak-usluga'); },
+      goDetails: () => { this.setState(st => ({ cart: this.pushCurrent(st), cat: null, service: '', date: null, time: null, step: 'details' })); this.go('top'); },
+      goDetailsCart: () => { this.setState({ cat: null, service: '', date: null, time: null, step: 'details' }); this.go('top'); },
       hasCart: s.cart.length > 0, showSkip: s.cart.length > 0 && !askMore, cartRows,
       rightDim: ready ? '' : 'opacity:0.55',
       noService: !ready,
@@ -388,9 +406,9 @@ class Component extends DCLogic {
         if (!f.ime.trim() || !f.prezime.trim() || !f.telefon.trim()) { this.setState({ error: 'Popuni ime, prezime i kontakt telefon, da možemo da ti potvrdimo termin.' }); return; }
         if (f.mejl.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.mejl.trim())) { this.setState({ error: 'Proveri mejl adresu ili ostavi polje prazno.' }); return; }
         if (!this.state.cart.length) { this.setState({ error: 'Nisi izabrala nijedan termin.' }); return; }
-        this.setState({ step: 'done', error: '' }); },
-      backToPick: () => this.setState({ step: 'pick' }),
-      resetAll: () => this.setState({ step: 'pick', cat: null, service: '', date: null, time: null, cart: [], f: { ime: '', prezime: '', telefon: '', mejl: '', napomena: '' }, error: '' })
+        this.setState({ step: 'done', error: '' }); this.go('hvala-box'); },
+      backToPick: () => { this.setState({ step: 'pick' }); this.go('top'); },
+      resetAll: () => { this.setState({ step: 'pick', cat: null, service: '', date: null, time: null, cart: [], f: { ime: '', prezime: '', telefon: '', mejl: '', napomena: '' }, error: '' }); this.go('top'); }
     };
   }
 }

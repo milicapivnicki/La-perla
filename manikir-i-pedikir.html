@@ -25,8 +25,14 @@ a:hover{color:#6B6265}
 .hero-slider{scrollbar-width:none}.hero-slider::-webkit-scrollbar{display:none}
 @media (min-width:861px){.hero-sec{min-height:calc(100vh - 81px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
 @media (min-width:1101px){.hero-copy>p{text-wrap:balance;text-align:left !important;text-align-last:left !important;word-spacing:normal !important}}
+@media (min-width:601px){.hero-desc-row>p{text-align:justify !important;text-align-last:left !important;text-wrap:pretty !important;hyphens:none;word-spacing:-0.04em}}
 @media (min-width:861px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:64px !important}.price-grid h3+p{min-height:calc(1.55em * 2)}}
 @media (min-width:861px){.hero-sec .hero-grid>.hero-copy{justify-content:space-between !important}}
+@media (max-width:600px){.price-grid{gap:28px !important}.price-head{display:none !important}.price-row{grid-template-columns:minmax(0,1fr) auto !important}.pnd{display:block !important;grid-column:1/-1}.pn{margin-right:8px}.pp{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:4px}.pp::before{content:'Cena';color:#231F20}}
+@media (max-width:600px){.step{display:grid !important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px;align-items:baseline}.step>p{grid-column:1/-1}}
+@media (max-width:600px){.btn-m{display:inline-block !important}.btn-d{display:none !important}.title-row{max-width:none !important;gap:16px !important;flex-wrap:nowrap !important;justify-content:space-between !important}.hero-desc-row>p{flex:1 1 100% !important;min-width:0 !important;text-align:justify;text-align-last:left;text-wrap:pretty !important;hyphens:none;word-spacing:0}}
+@media (max-width:600px){.hero-desc-row>p{font-size:16.5px !important;letter-spacing:0.008em !important}.hero-desc-row>p::first-line{letter-spacing:0.03em}}
+@media (max-width:600px){.title-row .btn-m{display:none !important}.btn-b{display:block !important}}
 </style>
 </helmet>
 
@@ -69,12 +75,13 @@ a:hover{color:#6B6265}
           <span>/</span>
           <span style="color:#231F20">Manikir i pedikir</span>
         </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
+        <div class="title-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;max-width:440px">
           <h1 class="hero-title" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(48px,5.5vw,76px);line-height:1;letter-spacing:-0.01em">Manikir i pedikir</h1>
+          <a class="btn-m" href="zakazivanje.html?usluga=nokti" style="display:none;flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:15px;padding:12px 14px;border-radius:8px;border:1px solid #F6CAD5;text-align:center;line-height:1.25;max-width:7.2em">Zakaži svoj termin</a>
         </div>
         <div class="hero-desc-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px">
           <p style="margin:0;flex:1 1 0;min-width:260px;font-size:17px;line-height:1.6;color:#4A4245;text-wrap:balance">Radimo nokte na rukama i na nogama, od klasičnog manikira do nadogradnje, i pedikir sa negom stopala. Svaki termin počinje time što pogledamo kakvi su ti nokti sada.</p>
-          <a href="zakazivanje.html?usluga=nokti" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
+          <a class="btn-d" href="zakazivanje.html?usluga=nokti" style="flex:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;white-space:nowrap">Zakaži svoj termin</a>
         </div>
         <div class="fill" style="flex:1 1 auto;display:flex;flex-direction:column;max-width:440px;border-top:1px solid #D8C3C9">
           <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
@@ -96,6 +103,7 @@ a:hover{color:#6B6265}
           </sc-for>
         </div>
       </div>
+        <a class="btn-b" href="zakazivanje.html?usluga=nokti" style="display:none;background:#F6CAD5;color:#231F20;font-weight:500;font-size:16px;padding:14px 24px;border-radius:8px;border:1px solid #F6CAD5;text-align:center;white-space:nowrap">Zakaži svoj termin</a>
     </div>
   </section>
 
@@ -113,17 +121,17 @@ a:hover{color:#6B6265}
             <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4245">{{ g.note }}</p>
           </div>
           <div style="flex:1 1 100%;min-width:0;display:flex;flex-direction:column">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding-bottom:10px;border-bottom:1px solid #EADBE0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6265">
+            <div class="price-head" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding-bottom:10px;border-bottom:1px solid #EADBE0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6265">
               <span>Usluga</span>
               <span style="text-align:right">Cena</span>
             </div>
             <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
-              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding:16px 0;border-bottom:1px solid #EADBE0;align-items:baseline">
-                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
-                  <span style="font-size:16px;font-weight:500">{{ it.name }}</span>
-                  <span style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} · {{ it.min }} min</span>
+              <div class="price-row" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,auto);gap:12px;padding:16px 0;border-bottom:1px solid #EADBE0;align-items:baseline">
+                <div class="pnd" style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span class="pn" style="font-size:16px;font-weight:500">{{ it.name }}</span>
+                  <span class="pd" style="font-size:14px;line-height:1.45;color:#6B6265">{{ it.desc }} <span style="white-space:nowrap">· {{ it.min }} min</span></span>
                 </div>
-                <span style="text-align:right;font-size:15px;white-space:nowrap">{{ it.p }} din</span>
+                <span class="pp" style="text-align:right;font-size:15px;white-space:nowrap"><span>{{ it.p }} din</span></span>
               </div>
             </sc-for>
           </div>
@@ -141,7 +149,7 @@ a:hover{color:#6B6265}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 40px;border-top:1px solid #D9A3B2">
         <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
-          <div style="padding-top:24px;display:flex;flex-direction:column;gap:12px">
+          <div class="step" style="padding-top:24px;display:flex;flex-direction:column;gap:12px">
             <span style="font-family:'Marcellus',serif;font-size:32px;line-height:1;color:#D68CA1">{{ st.n }}</span>
             <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:21px;line-height:1.2">{{ st.title }}</h3>
             <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.1em;letter-spacing:-0.004em">{{ st.text }}</p>
@@ -287,7 +295,7 @@ class Component extends DCLogic {
         { n: '2', title: 'Ne turpijamo tvoj nokat', text: 'Površinu samo lagano matiramo. Ako ti posle gela nokat postane mekan, znači da je skinuto previše.' },
         { n: '3', title: 'Ulje za kod kuće', text: 'Kažemo ti koje ulje da staviš na zanoktice i koliko često. Između dva termina to radi više od bilo kog tretmana.' }
       ],
-      works: (x => this.state.more ? x.concat([{ img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' }, { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' }, { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }, { img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }]) : x)([
+      works: (x => this.state.more ? x.concat([{ img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' }, { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' }, { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }, { img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }]) : (this.state.w < 560 ? x.concat([{ img: '/pedikir.jpg', ph: '', pos: 'center', cap: 'Crveni gel lak', cat: 'Pedikir' }, { img: '/pedikir-roze.jpg', ph: '', pos: 'center', cap: 'Baby pink na kratkim noktima', cat: 'Pedikir' }, { img: '/pedikir-spa.jpg', ph: '', pos: 'center', cap: 'Kupka sa laticama ruže', cat: 'Spa pedikir' }, { img: '/manikir-uvod.jpg', ph: '', pos: 'center 30%', cap: 'Manikir u salonu', cat: 'Manikir' }, { img: '/nailart.jpg', ph: '', pos: 'center', cap: 'Nokti sa biserima', cat: 'Nail art' }, { img: '/manikir-ojacavanje.jpg', ph: '', pos: 'center', cap: 'Ojačani prirodni nokti', cat: 'Ojačavanje' }].slice(0, 1)) : x))([
         { img: '/manikir.jpg', ph: '', pos: 'center', cap: 'Francuski u roze tonu', cat: 'Gel lak' },
         { img: '/manikir-plava-2.jpg', ph: '', pos: 'center top', cap: 'Kobalt plava sa srebrnim linijama i hromom', cat: 'Nail art' },
         { img: '/manikir-crvena-siroka.jpg', ph: '', pos: 'center', cap: 'Tamnocrveni gel lak', cat: 'Gel lak' }

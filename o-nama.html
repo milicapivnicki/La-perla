@@ -22,6 +22,7 @@ a:hover{color:#6B6265}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) 520px !important;column-gap:64px !important;align-items:center !important}.hero-copy{width:auto !important;max-width:none !important}.hero-copy>*,.hero-copy .fill{max-width:none !important;width:auto !important;min-width:0 !important}.hero-copy>.hero-title{width:fit-content !important}.hero-img{height:560px !important;align-self:center !important}}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:56px !important;align-items:stretch !important}.hero-grid>.hero-img.hero-img{height:auto !important;min-height:460px !important;align-self:stretch !important}}
 .hero-slider{scrollbar-width:none}.hero-slider::-webkit-scrollbar{display:none}
+@media (max-width:600px){.cta-btns{display:grid !important;grid-template-columns:1fr 1fr;width:100%;gap:10px !important}.cta-btns>a{padding:15px 10px !important;text-align:center;white-space:nowrap}}
 </style>
 </helmet>
 
@@ -135,7 +136,7 @@ a:hover{color:#6B6265}
   <section style="padding:clamp(32px,4vw,48px) clamp(24px,3vw,40px);background:#FBEAEE">
     <div style="max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
       <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;display:flex;flex-direction:column"><span>Vidimo se u salonu?</span><span>Izaberi dan i sat.</span></h2>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <div class="cta-btns" style="display:flex;flex-wrap:wrap;gap:12px">
         <a href="zakazivanje.html" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Zakaži termin</a>
         <a href="/#usluge" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #231F20">Pogledaj usluge</a>
       </div>
@@ -180,7 +181,7 @@ class Component extends DCLogic {
         { href: 'lice-i-sminka.html', title: 'Lice i šminka', text: 'Nega lica, trepavice, obrve i šminkanje.' },
         { href: 'manikir-i-pedikir.html', title: 'Manikir i pedikir', text: 'Gel lak, nadogradnja, pedikir i nega stopala.' }
       ],
-      works: (x => this.state.more ? x.concat([{ img: '/pundja.jpg', cap: 'Niska punđa za venčanje', cat: 'Kosa' }, { img: '/manikir.jpg', cap: 'Francuski u roze tonu', cat: 'Manikir' }, { img: '/telo-uvod.jpg', cap: 'Relaks masaža', cat: 'Telo' }]) : x)([
+      works: (x => this.state.more ? x.concat([{ img: '/pundja.jpg', cap: 'Niska punđa za venčanje', cat: 'Kosa' }, { img: '/manikir.jpg', cap: 'Francuski u roze tonu', cat: 'Manikir' }, { img: '/telo-uvod.jpg', cap: 'Relaks masaža', cat: 'Telo' }]) : (this.state.w < 560 ? x.concat([{ img: '/pundja.jpg', cap: 'Niska punđa za venčanje', cat: 'Kosa' }, { img: '/manikir.jpg', cap: 'Francuski u roze tonu', cat: 'Manikir' }, { img: '/telo-uvod.jpg', cap: 'Relaks masaža', cat: 'Telo' }].slice(0, 1)) : x))([
         { img: '/balayage.jpg', cap: 'Medeni balayage', cat: 'Kosa' },
         { img: '/nailart.jpg', cap: 'Nokti sa biserima', cat: 'Manikir' },
         { img: '/lice-sminka.jpg', cap: 'Svečana šminka', cat: 'Šminkanje' }

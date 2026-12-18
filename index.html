@@ -24,13 +24,15 @@ a:hover{color:#6B6265}
 @media (min-width:601px){.lead{text-align:justify;text-align-last:left;hyphens:none;word-spacing:-0.08em}}
 .svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (min-width:861px){.kontakt-grid{grid-template-columns:auto minmax(0,1fr) !important}.kontakt-line{white-space:nowrap}}
+@media (max-width:860px){.kontakt-h2{font-size:calc((100vw - 48px) * 0.1226) !important}.kontakt-h2>span{white-space:nowrap}.kontakt-h2>.kontakt-line:nth-child(2){letter-spacing:0.085em !important;word-spacing:0.03em !important}.kontakt-h2>.kontakt-line:nth-child(3){letter-spacing:0 !important;word-spacing:0 !important}.kontakt-btns{grid-template-columns:1fr 1fr;width:100% !important}.kontakt-btns>a{padding:15px 10px !important;white-space:nowrap}}
 @media (min-width:861px) and (max-width:1100px){.kontakt-map{grid-column:1/-1;order:3}}
 @media (min-width:1101px){.kontakt-grid{grid-template-columns:auto minmax(0,1fr) auto !important}.kontakt-map{min-height:0 !important;height:auto !important}.kontakt-grid>dl{align-self:start}}
+.fact-head svg{flex:none}
 .svc{padding:36px 22px;border-left:1px solid #EADBE0}
 .svc:first-child{padding-left:0;border-left:0}
 .svc:last-child{padding-right:0}
 @media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{padding:32px 24px;border-top:1px solid #EADBE0}.svc:nth-child(odd){padding-left:0;border-left:0}.svc:nth-child(even){padding-right:0}.svc:nth-child(-n+2){border-top:0}}
-@media (max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}.svc,.svc:nth-child(even){padding:28px 0;border-left:0;border-top:1px solid #EADBE0}.svc:first-child{border-top:0}}
+@media (max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr);border-top:2px solid #D9A3B2 !important}.svc,.svc:nth-child(even){padding:28px 0;border-left:0;border-top:2px solid #D9A3B2}.svc:first-child{border-top:0}}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) 520px !important;column-gap:64px !important;align-items:center !important}.hero-copy{width:auto !important;max-width:none !important}.hero-copy>*,.hero-copy .fill{max-width:none !important;width:auto !important;min-width:0 !important}.hero-copy>.hero-title{width:fit-content !important}.hero-img{height:560px !important;align-self:center !important}.hero-copy{container-type:inline-size}.hero-copy>.hero-title.hero-title{width:100% !important;font-size:clamp(48px,13.5cqi,110px) !important;white-space:nowrap}.hero-title>span:first-child{letter-spacing:0.01em}.hero-title>span:nth-child(2){letter-spacing:0.03em}.hero-grid.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}}
 </style>
 </helmet>
@@ -83,7 +85,7 @@ a:hover{color:#6B6265}
   </section>
 
   <section id="usluge" style="padding:clamp(28px,4vw,48px) clamp(24px,3vw,40px) 0;border-top:1px solid #D8C3C9">
-    <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
       <div style="display:flex;flex-direction:column;gap:16px">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;max-width:14ch">Šta radimo</h2>
         <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4245">Četiri oblasti, sve na jednom mestu. Tačne cene i trajanje svakog tretmana su na stranici svake oblasti.</p>
@@ -111,11 +113,11 @@ a:hover{color:#6B6265}
   <section style="padding:clamp(32px,4vw,48px) clamp(24px,3vw,40px);border-top:1px solid #D8C3C9">
     <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px">
       <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3">
-        <div style="display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;align-content:start;width:{{ f.wd }};justify-self:center">
-          <sc-if value="{{ f.iShield }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 23 6.5V13c0 5.5-4 9.5-9 12-5-2.5-9-6.5-9-12V6.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="m10 14 3 3 5.5-6" stroke="#C98497" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+        <div style="display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:16px;align-content:start;width:{{ f.wd }};justify-self:center">
+          <div class="fact-head" style="display:flex;align-items:center;gap:14px"><sc-if value="{{ f.iShield }}" hint-placeholder-val="{{ true }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3 23 6.5V13c0 5.5-4 9.5-9 12-5-2.5-9-6.5-9-12V6.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="m10 14 3 3 5.5-6" stroke="#C98497" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
           <sc-if value="{{ f.iHeart }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 23C8 18.5 4.5 15 4.5 10.5c0-3 2.3-5 5-5 2 0 3.5 1.2 4.5 2.8 1-1.6 2.5-2.8 4.5-2.8 2.7 0 5 2 5 5 0 4.5-3.5 8-9.5 12.5Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path></svg></sc-if>
           <sc-if value="{{ f.iCup }}" hint-placeholder-val="{{ false }}"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 11h13v5c0 3.9-2.9 7-6.5 7S6 19.9 6 16Z" fill="#FBEAEE" stroke="#C98497" stroke-width="1.4" stroke-linejoin="round"></path><path d="M19 13h1.5a3 3 0 0 1 0 6H19M10 4.5c-1 1.5 1 2.5 0 4M14.5 4.5c-1 1.5 1 2.5 0 4" stroke="#C98497" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-if>
-          <h3 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:22px;line-height:1.2">{{ f.title }}</h3>
+          <h3 style="margin:0;flex:1 1 auto;min-width:0;font-family:'Marcellus',serif;font-weight:400;font-size:22px;line-height:1.2">{{ f.title }}</h3></div>
           <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4245;max-width:none;text-align:justify;text-align-last:left;hyphens:none;word-spacing:{{ f.ws }};letter-spacing:{{ f.ls }}">{{ f.text }}</p>
         </div>
       </sc-for>
@@ -126,15 +128,15 @@ a:hover{color:#6B6265}
   <section id="kontakt" style="padding:clamp(32px,4vw,48px) clamp(24px,3vw,40px);background:#FBEAEE">
     <div class="kontakt-grid" style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,80px);align-items:end">
       <div style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:24px">
-        <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;display:flex;flex-direction:column"><span>Izabrala si?</span><span class="kontakt-line" style="letter-spacing:0.03em;word-spacing:0.2em">Pogledaj cene i</span><span class="kontakt-line" style="letter-spacing:-0.02em;word-spacing:-0.06em">slobodne termine.</span></h2>
-        <div style="display:grid;width:fit-content;gap:12px;text-align:center">
+        <h2 class="kontakt-h2" style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;display:flex;flex-direction:column"><span>Izabrala si?</span><span class="kontakt-line" style="letter-spacing:0.03em;word-spacing:0.2em">Pogledaj cene i</span><span class="kontakt-line" style="letter-spacing:-0.02em;word-spacing:-0.06em">slobodne termine.</span></h2>
+        <div class="kontakt-btns" style="display:grid;width:fit-content;gap:12px;text-align:center">
           <a href="#usluge" style="background:#231F20;color:#FCFAF9;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px">Usluge i cene</a>
           <a href="o-nama.html" style="color:#231F20;font-weight:500;font-size:16px;padding:15px 26px;border-radius:8px;border:1px solid #231F20">O nama</a>
         </div>
       </div>
       <iframe class="kontakt-map" title="Mapa: Nikole Kujundžića 6, Subotica" src="https://maps.google.com/maps?q=Nikole+Kujund%C5%BEi%C4%87a+6,+24000+Subotica&amp;t=m&amp;z=16&amp;hl=sr&amp;ie=UTF8&amp;iwloc=&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" loading="lazy" style="width:100%;height:100%;min-height:300px;align-self:stretch;border:1px solid #D9A3B2;border-radius:8px;background:#EBE5E5"></iframe>
       <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:18px 32px;font-size:16px;line-height:1.5;border-top:1px solid #D9A3B2;padding-top:24px">
-        <dt style="color:#6B6265">Adresa</dt><dd style="margin:0">Nikole Kujundžića 6, 24000 Subotica</dd>
+        <dt style="color:#6B6265">Adresa</dt><dd style="margin:0"><span style="white-space:nowrap">Nikole Kujundžića 6</span><span class="adr-c">, </span><span class="adr2" style="white-space:nowrap">24000 Subotica</span></dd>
         <dt style="color:#6B6265">Pon - sub</dt><dd style="margin:0">08 - 20h</dd>
         <dt style="color:#6B6265">Nedelja</dt><dd style="margin:0">Zatvoreno</dd>
         <dt style="color:#6B6265">Telefon</dt><dd style="margin:0;display:flex;flex-direction:column;gap:4px"><a href="tel:+38124515600" style="text-decoration:underline;text-decoration-color:#D68CA1;text-underline-offset:3px">024/515-600</a><a href="tel:+381652515600" style="text-decoration:underline;text-decoration-color:#D68CA1;text-underline-offset:3px">065/2515-600</a></dd>
