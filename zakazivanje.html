@@ -22,6 +22,7 @@ a{color:#231F20;text-decoration:none}
 a:hover{color:#6B6265}
 @media (max-width:768px){.ask-d{display:none !important}.ask-m{display:flex !important}}
 @media (max-width:600px){.hvala-ov{padding:0 !important;align-items:flex-start !important;background:#FCFAF9 !important}.hvala-box{max-width:none !important;min-height:100%;border:0 !important;border-radius:0 !important;padding:32px 24px 40px !important;gap:16px !important}.hvala-box p{font-size:16px !important}}
+p.lp-jl.lp-jl.lp-jl{text-align:left !important;text-align-last:left !important}
 </style>
 </helmet>
 
@@ -135,8 +136,8 @@ a:hover{color:#6B6265}
           </div>
 
           <div id="korak-dan" style="display:flex;flex-direction:column;gap:24px;{{ rightDim }}">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
-              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2">2. Dan i sat</h2>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px">
+              <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:24px;line-height:1.2;white-space:nowrap">2. Dan i sat</h2>
               <div style="display:flex;align-items:center;gap:6px">
                 <button type="button" onClick="{{ prevMonth }}" disabled="{{ prevDisabled }}" aria-label="Prethodni mesec" style="width:36px;height:36px;border-radius:8px;border:1px solid #D8C3C9;background:#FCFAF9;cursor:pointer;display:flex;align-items:center;justify-content:center;{{ prevStyle }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="#C98497" stroke-width="1.6"></path></svg></button>
                 <span style="min-width:132px;text-align:center;font-size:16px;font-weight:500">{{ monthLabel }}</span>
@@ -274,6 +275,7 @@ a:hover{color:#6B6265}
 class Component extends DCLogic {
   state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, step: 'pick', cat: null, service: '', date: null, time: null, cart: [], monthOff: 0, f: { ime: '', prezime: '', telefon: '', mejl: '', napomena: '' }, error: '' };
   componentDidMount() {
+    if (typeof window !== 'undefined' && !window.__lpJust) { window.__lpJust = true; const fixJ = () => { try { document.querySelectorAll('p.lp-jl').forEach(p => p.classList.remove('lp-jl')); document.querySelectorAll('p').forEach(p => { if (!p.getClientRects().length) return; const cs = getComputedStyle(p); if (cs.textAlign !== 'justify') return; const fs = parseFloat(cs.fontSize) || 16; const words = []; const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const t = n.textContent; const re = /[^\s\u00a0]+/g; let m; while ((m = re.exec(t))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const b = rg.getClientRects()[0]; if (b) words.push([b.left, b.right, b.top]); } } if (words.length < 3) return; const last = words[words.length - 1][2]; let mx = 0; for (let k = 1; k < words.length; k++) { if (Math.abs(words[k][2] - words[k - 1][2]) < 2 && Math.abs(words[k][2] - last) > 2) mx = Math.max(mx, words[k][0] - words[k - 1][1]); } if (mx > fs * 0.76) p.classList.add('lp-jl'); }); } catch (e) {} }; let tmJ; const schedJ = () => { clearTimeout(tmJ); tmJ = setTimeout(fixJ, 150); }; window.addEventListener('resize', schedJ); window.addEventListener('load', schedJ); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedJ); } catch (e) {} try { new MutationObserver(schedJ).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} setTimeout(fixJ, 300); setTimeout(fixJ, 1200); }
     if (typeof window !== 'undefined' && window.location.hash) { const goHash = () => { try { const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if (el) { const hd = document.querySelector('header'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0)); } } catch (e) {} }; setTimeout(goHash, 60); setTimeout(goHash, 600); }
     this.onResize = () => this.setState({ wide: window.innerWidth > 768 });
     window.addEventListener('resize', this.onResize);

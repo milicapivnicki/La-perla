@@ -22,7 +22,7 @@ a:hover{color:#6B6265}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:56px !important;align-items:start !important}.hero-grid>.hero-copy{gap:20px !important}.hero-grid>.hero-img.hero-img{height:auto !important;min-height:0 !important;align-self:stretch !important}.hero-copy{width:auto !important;max-width:none !important}.hero-copy>*,.hero-copy .fill{max-width:none !important;width:auto !important;min-width:0 !important}.hero-copy>.hero-title{width:fit-content !important}.hero-img{height:560px !important;align-self:center !important}}
 @media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;column-gap:56px !important;align-items:stretch !important}.hero-grid>.hero-img.hero-img{height:auto !important;min-height:460px !important;align-self:stretch !important}}
 .hero-slider{scrollbar-width:none}.hero-slider::-webkit-scrollbar{display:none}
-@media (min-width:861px){.hero-sec{min-height:calc(100vh - 81px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
+@media (min-width:861px){.hero-sec{min-height:min(calc(100vh - 81px),700px);display:flex;flex-direction:column;justify-content:center}.hero-sec>.hero-grid{width:100%;flex:1 1 auto;align-items:stretch !important}.hero-sec .hero-copy{justify-content:center}.hero-sec .hero-img.hero-img{min-height:460px !important;height:auto !important;align-self:stretch !important}}
 @media (min-width:1101px){.hero-copy>p{text-wrap:balance;text-align:left !important;text-align-last:left !important;word-spacing:normal !important}}
 @media (min-width:601px){.hero-desc-row>p{text-align:justify !important;text-align-last:left !important;text-wrap:pretty !important;hyphens:none;word-spacing:-0.04em}}
 @media (min-width:861px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:64px !important}.price-grid h3+p{min-height:calc(1.55em * 2)}#masaze{grid-column:1;grid-row:1 / span 2}#maderoterapija{grid-column:2;grid-row:1}#epilacija{grid-column:2;grid-row:2}}
@@ -31,6 +31,9 @@ a:hover{color:#6B6265}
 @media (max-width:600px){.btn-m{display:inline-block !important}.btn-d{display:none !important}.btn-m{margin-left:auto}}
 @media (max-width:600px){a.btn-m.btn-m{display:none !important}.btn-b{display:block !important}}
 @media (max-width:600px){.hero-desc-row>p{flex:1 1 100% !important;min-width:0 !important;text-align:justify !important;text-align-last:left !important;text-wrap:pretty !important;hyphens:none;word-spacing:0 !important;font-size:16.5px !important;letter-spacing:0.004em !important}}
+@media (max-width:600px){.hero-desc-row>p{font-size:min(calc((100vw - 48px) * 0.05199),20.1px) !important;letter-spacing:0.005em !important;text-align:justify !important;text-align-last:left !important;word-spacing:0 !important;hyphens:none}.hero-desc-row>p::first-line{letter-spacing:0.005em !important}}
+@media (max-width:600px){.gal-head{gap:12px !important;align-items:center !important}.gal-head button{padding:10px 14px !important;font-size:14.5px !important}}@media (max-width:600px) and (min-width:340px){.gal-head h2{white-space:nowrap}}
+p.lp-jl.lp-jl.lp-jl{text-align:left !important;text-align-last:left !important}@media (min-width:601px) and (max-width:1419px){.hero-desc-row>p{flex:1 1 100% !important}}
 </style>
 </helmet>
 
@@ -159,11 +162,11 @@ a:hover{color:#6B6265}
 
   <section style="padding:clamp(32px,4vw,48px) clamp(24px,3vw,40px)">
     <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div class="gal-head" style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:16px">
         <h2 style="margin:0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1">Iz salona</h2>
-        <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="font:inherit;font-size:15px;font-weight:500;color:#231F20;background:none;border:1px solid #D8C3C9;border-radius:8px;padding:12px 22px;cursor:pointer">{{ moreLabel }}</button>
+        <button type="button" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" style="flex:none;white-space:nowrap;font:inherit;font-size:15px;font-weight:500;color:#231F20;background:none;border:1px solid #D8C3C9;border-radius:8px;padding:12px 22px;cursor:pointer">{{ moreLabel }}</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
+      <div class="gal-grid" style="display:grid;grid-template-columns:repeat({{ workCols }},minmax(0,1fr));gap:24px 16px">
         <sc-for list="{{ works }}" as="w" hint-placeholder-count="3">
           <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
             <sc-if value="{{ w.img }}" hint-placeholder-val="{{ true }}">
@@ -227,6 +230,7 @@ a:hover{color:#6B6265}
 class Component extends DCLogic {
   state = { wide: typeof window === 'undefined' ? true : window.innerWidth > 768, w: typeof window === 'undefined' ? 1200 : window.innerWidth };
   componentDidMount() {
+    if (typeof window !== 'undefined' && !window.__lpJust) { window.__lpJust = true; const fixJ = () => { try { document.querySelectorAll('p.lp-jl').forEach(p => p.classList.remove('lp-jl')); document.querySelectorAll('p').forEach(p => { if (!p.getClientRects().length) return; const cs = getComputedStyle(p); if (cs.textAlign !== 'justify') return; const fs = parseFloat(cs.fontSize) || 16; const words = []; const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { const t = n.textContent; const re = /[^\s\u00a0]+/g; let m; while ((m = re.exec(t))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const b = rg.getClientRects()[0]; if (b) words.push([b.left, b.right, b.top]); } } if (words.length < 3) return; const last = words[words.length - 1][2]; let mx = 0; for (let k = 1; k < words.length; k++) { if (Math.abs(words[k][2] - words[k - 1][2]) < 2 && Math.abs(words[k][2] - last) > 2) mx = Math.max(mx, words[k][0] - words[k - 1][1]); } if (mx > fs * 0.76) p.classList.add('lp-jl'); }); } catch (e) {} }; let tmJ; const schedJ = () => { clearTimeout(tmJ); tmJ = setTimeout(fixJ, 150); }; window.addEventListener('resize', schedJ); window.addEventListener('load', schedJ); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedJ); } catch (e) {} try { new MutationObserver(schedJ).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} setTimeout(fixJ, 300); setTimeout(fixJ, 1200); }
     if (typeof window !== 'undefined' && window.location.hash) { const goHash = () => { try { const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); if (el) { const hd = document.querySelector('header'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0)); } } catch (e) {} }; setTimeout(goHash, 60); setTimeout(goHash, 600); }
     this.slEl = document.querySelector('.hero-slider');
     if (this.slEl) { this.onSl = () => { const i = Math.round(this.slEl.scrollLeft / Math.max(1, this.slEl.clientWidth)); if (i !== (this.state.slide || 0)) this.setState({ slide: i }); }; this.slEl.addEventListener('scroll', this.onSl, { passive: true }); }
@@ -252,7 +256,7 @@ class Component extends DCLogic {
       workCols: this.state.w >= 560 ? 3 : 2,
       moreOpen: !!this.state.more,
       moreLabel: this.state.more ? 'Prikaži manje' : 'Pogledaj još',
-      toggleMore: () => this.setState(s => ({ more: !s.more })),
+      toggleMore: () => { const opening = !this.state.more; const figs = () => Array.from(document.querySelectorAll('.gal-grid figure')); const n = figs().filter(x => x.getClientRects().length).length; this.setState(s => ({ more: !s.more })); setTimeout(() => { try { const el = opening ? figs().filter(x => x.getClientRects().length)[n] : document.querySelector('.gal-head'); if (!el) return; const hd = document.querySelector('header'); el.style.scrollMarginTop = ((hd ? hd.offsetHeight : 0) + 16) + 'px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80); },
       groups: [
         { id: 'masaze', title: 'Masaže', note: 'Pre prve masaže pitamo te gde te boli i šta želiš, opuštanje ili rad na napetim mišićima.', items: [
           I('Relaks masaža', 'Celo telo, lagan pritisak, za opuštanje', 60, '3.000'),
